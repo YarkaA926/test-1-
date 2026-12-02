@@ -221,12 +221,148 @@ footer.foot{border-top:1px solid var(--line);padding:26px clamp(20px,5vw,64px);d
 .as-f{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line,#e6e1d8)}.as-f input{flex:1;padding:9px 10px;border-radius:10px;border:1px solid var(--line,#e6e1d8);background:transparent;color:inherit;font:inherit}.as-f button{border:0;background:#e5383b;color:#fff;border-radius:10px;padding:0 14px;cursor:pointer}
 .a3d-chip{text-transform:none!important}
 
+/* ================= НОВИЙ ДИЗАЙН ГОЛОВНОЇ + ЕКГ ================= */
+.ecg-link{font-weight:700;font-size:13px;text-decoration:none;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:var(--card);white-space:nowrap}
+.ecg-link:hover{border-color:var(--accent)}
+.hero2{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(40px,8vh,84px) 0 clamp(24px,4vh,40px)}
+.hero2-copy{position:relative;z-index:2}
+.hero2 .lead{margin-top:20px;max-width:520px;font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:var(--muted);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cta-b{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:var(--accent);color:#fff;transition:transform .15s,box-shadow .2s;box-shadow:0 10px 26px -10px var(--accent)}
+.cta-b:hover{transform:translateY(-2px)}
+.cta-b.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.cta-b.alt:hover{background:var(--ink);color:var(--paper)}
+.hero2-vis{position:relative;min-height:260px}
+.mon{position:relative;z-index:2;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.mon-top{display:flex;align-items:center;gap:10px;padding:12px 18px;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.mon-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:beat 1.2s infinite}
+.mon-hr{margin-left:auto;letter-spacing:0;text-transform:none;font-size:13px}
+.mon-hr b{font-family:'Unbounded',sans-serif;font-size:28px;color:var(--accent);margin-right:4px}
+#heroEcg{display:block;width:100%;height:230px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;z-index:1;pointer-events:none}
+.blob.b1{width:240px;height:240px;right:-40px;top:-40px;background:var(--accent)}
+.blob.b2{width:200px;height:200px;left:-30px;bottom:-30px;background:var(--blob2,#7c3aed)}
+:root{--grid:rgba(120,120,120,.12)}
+.marq{overflow:hidden;margin:14px calc(-1*clamp(20px,5vw,64px));padding:12px 0;border-block:1px solid var(--line);white-space:nowrap}
+.marq-in{display:inline-flex;gap:34px;animation:marq 70s linear infinite;padding-left:34px}
+.marq-in span{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:600;letter-spacing:.5px;color:var(--muted)}
+.marq-in span:nth-child(3n){color:var(--accent)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.stat{padding:20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(22px,3.4vw,38px);color:var(--accent);line-height:1}
+.stat span{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.feat{margin:44px 0 10px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.fcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .18s,box-shadow .2s,border-color .2s;overflow:hidden}
+.fcard:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 36px -18px var(--accent)}
+.fcard .fi{font-size:28px}
+.fcard b{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:600}
+.fcard .fd{font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:500}
+.fcard .fo{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--accent)}
+.fcard.ecgc{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;border-color:transparent}
+.fcard.ecgc .fd,.fcard.ecgc .fo{color:rgba(255,255,255,.88)}
+.dsw{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 34px -10px rgba(0,0,0,.4);max-width:calc(100vw - 24px);overflow-x:auto}
+.dsw span{padding:0 10px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.dsw button{border:0;background:transparent;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
+.dsw button.on{background:var(--accent);color:#fff}
+@media(max-width:860px){.hero2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.feat-grid{grid-template-columns:1fr 1fr}.dsw span{display:none}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr}.ecg-link{display:none}}
+
+/* --- Варіант 1: «Монітор» (темний, як ЕКГ-монітор) --- */
+:root[data-design=monitor][data-theme]{--paper:#12070b;--ink:#f6eef0;--muted:#a7929a;--line:#2e1a21;--accent:#ff3b5c;--accent-soft:#2a0f17;--card:#1a0d12;--soft:#22121a;--bg2:#160a0f;--trace:#ff3b5c;--blob2:#7c3aed;--grid:rgba(255,59,92,.09);--ok-bg:#12351c;--ok-line:#3fb950;--ok-t:#c8f4d1;--bad-bg:#4a1218;--bad-line:#f85149;--bad-t:#ffd5d3;--warn-bg:#22121a;--warn-line:#7a5a66}
+html[data-design=monitor] body{background:radial-gradient(1200px 600px at 80% -10%,rgba(255,59,92,.16),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(124,58,237,.14),transparent 60%),#12070b}
+html[data-design=monitor] .mon{background:#0b0408;border-color:#3a1c26;box-shadow:0 0 0 1px rgba(255,59,92,.15),0 30px 80px -20px rgba(255,59,92,.35)}
+html[data-design=monitor] h1.hero-h .accent{background:linear-gradient(90deg,#ff3b5c,#ff8a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-design=monitor] header.top{background:rgba(18,7,11,.8)}
+html[data-design=monitor] .cta-b.alt{border-color:#5a2a38;color:#f6eef0}
+html[data-design=monitor] .cta-b.alt:hover{background:#f6eef0;color:#12070b}
+html[data-design=monitor] .blob{opacity:.35}
+
+/* --- Варіант 2: «Клініка» (світлий, м’який, градієнти) --- */
+:root[data-design=clinic][data-theme]{--paper:#f1f6fb;--ink:#0e2235;--muted:#5d7387;--line:#d9e5ef;--accent:#0b7bff;--accent-soft:#e1efff;--card:#ffffff;--soft:#e8f1f8;--bg2:#fff;--trace:#0b7bff;--blob2:#22d3ee;--grid:rgba(11,123,255,.08);--ok-bg:#e3f6e8;--ok-line:#2da44e;--ok-t:#14532d;--bad-bg:#fde6e6;--bad-line:#e5484d;--bad-t:#7a1418;--warn-bg:#e8f1f8;--warn-line:#a9bccb}
+html[data-design=clinic] body{background:radial-gradient(900px 480px at 85% -5%,rgba(34,211,238,.22),transparent 60%),radial-gradient(800px 500px at 0% 20%,rgba(11,123,255,.12),transparent 60%),#f1f6fb}
+html[data-design=clinic] .mon{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-color:#cfe0ee;box-shadow:0 30px 60px -28px rgba(11,123,255,.35)}
+html[data-design=clinic] h1.hero-h{letter-spacing:-1.5px}
+html[data-design=clinic] h1.hero-h .accent{background:linear-gradient(90deg,#0b7bff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-design=clinic] .cta-b{box-shadow:0 12px 28px -10px #0b7bff}
+html[data-design=clinic] .fcard,html[data-design=clinic] .stat,html[data-design=clinic] .course-card{border-radius:22px;box-shadow:0 10px 30px -20px rgba(14,34,53,.35)}
+html[data-design=clinic] .fcard.ecgc{background:linear-gradient(135deg,#0b7bff,#22d3ee)}
+html[data-design=clinic] header.top{background:rgba(241,246,251,.85)}
+html[data-design=clinic] .blob{opacity:.45}
+html[data-design=clinic] .course-card.active .num,html[data-design=clinic] .course-card.active{border-color:var(--accent)}
+html[data-design=clinic] .btn:hover{background:var(--accent)}
+
+/* --- Варіант 3: «Атлас» (теплий папір, великий редакційний шрифт) --- */
+:root[data-design=atlas][data-theme]{--paper:#f5efe3;--ink:#1a1612;--muted:#7a705f;--line:#d9ceb8;--accent:#e4572e;--accent-soft:#fbe4db;--card:#fffaf0;--soft:#ede4d2;--bg2:#fffaf0;--trace:#1a1612;--blob2:#f2b134;--grid:rgba(26,22,18,.07);--ok-bg:#e3f6e8;--ok-line:#2da44e;--ok-t:#14532d;--bad-bg:#fde6e6;--bad-line:#e5484d;--bad-t:#7a1418;--warn-bg:#ede4d2;--warn-line:#b9ad94}
+html[data-design=atlas] body{background:#f5efe3}
+html[data-design=atlas] .hero2{grid-template-columns:1fr;gap:26px;padding-top:clamp(36px,7vh,70px)}
+html[data-design=atlas] h1.hero-h{font-size:clamp(40px,10vw,128px);line-height:.95;letter-spacing:-3px;text-transform:uppercase}
+html[data-design=atlas] h1.hero-h .accent{color:transparent;-webkit-text-stroke:2px var(--accent)}
+html[data-design=atlas] .hero2 .lead{max-width:640px}
+html[data-design=atlas] .mon{border-radius:0;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#fffaf0}
+html[data-design=atlas] .mon-top{border-bottom:2px solid var(--ink)}
+html[data-design=atlas] .blob{display:none}
+html[data-design=atlas] .cta-b{border-radius:0;box-shadow:5px 5px 0 var(--ink);border:2px solid var(--ink)}
+html[data-design=atlas] .cta-b:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+html[data-design=atlas] .cta-b.alt{background:#fffaf0}
+html[data-design=atlas] .fcard,html[data-design=atlas] .stat,html[data-design=atlas] .course-card,html[data-design=atlas] .card{border-radius:0;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+html[data-design=atlas] .fcard:hover,html[data-design=atlas] .course-card:hover{box-shadow:8px 8px 0 var(--accent);border-color:var(--ink)}
+html[data-design=atlas] .fcard.ecgc{background:var(--accent);color:#fff}
+html[data-design=atlas] .marq{background:var(--ink);border-color:var(--ink)}
+html[data-design=atlas] .marq-in span{color:#f5efe3}
+html[data-design=atlas] .marq-in span:nth-child(3n){color:#f2b134}
+html[data-design=atlas] header.top{background:rgba(245,239,227,.9);border-bottom:2px solid var(--ink)}
+html[data-design=atlas] .stat b{color:var(--ink)}
+html[data-design=atlas] .dsw{border:2px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 var(--ink)}
+html[data-design=atlas] .dsw button{border-radius:0}
+
+/* ================= СИМУЛЯТОР ЕКГ ================= */
+.ecg-lead{margin:-8px 0 18px;max-width:680px;line-height:1.55}
+.ecg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ecg-tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.ecg-tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ecg-tabs .sp{flex:1}
+.ecg-tabs #etrain.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ecg-ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:14px}
+.ecg-ctl .f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--muted);min-width:130px}
+.ecg-ctl select,.ecg-ctl input[type=range]{font:inherit;font-size:14px;font-weight:600;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:340px}
+.ecg-ctl input[type=range]{padding:0;accent-color:var(--accent);height:38px}
+.ecg-ctl .ec-new{width:auto;padding:11px 18px;font-size:14px}
+.ecg-wrap{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff7f5}
+.ecg-wrap.sheet{overflow-x:auto}
+.ecg-wrap.monitor{background:#04100a;border-color:#12351f}
+.ecg-wrap canvas{display:block}
+.ecg-mon-hr{position:absolute;right:16px;top:10px;display:flex;align-items:baseline;gap:6px;color:#3dff7a;font-weight:700;text-shadow:0 0 12px rgba(61,255,122,.6)}
+.ecg-mon-hr b{font-family:'Unbounded',sans-serif;font-size:clamp(34px,6vw,58px)}
+.ecg-mon-hr small{font-size:12px;opacity:.85}
+.ecg-info{margin-top:18px}
+.ec-card{padding:18px 20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+.ec-name{font-family:'Unbounded',sans-serif;font-weight:600;font-size:clamp(17px,2.4vw,22px);margin-bottom:6px}
+.ec-rate{color:var(--accent);font-weight:700;margin-bottom:8px}
+.ec-card p{line-height:1.6}
+.ec-hint{margin-top:12px;font-size:13.5px}
+.ec-q{font-family:'Unbounded',sans-serif;font-size:18px;margin-bottom:12px}
+.ec-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.ec-opt{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink);transition:border-color .15s,transform .15s}
+.ec-opt:hover:not(:disabled){border-color:var(--ink);transform:translateY(-2px)}
+.ec-opt.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-t)}
+.ec-opt.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad-t)}
+.ec-score{margin-top:12px;font-size:14px;font-weight:600;color:var(--muted)}
+.ec-res{margin-top:14px;padding:16px 18px;border-radius:var(--radius);line-height:1.6}
+.ec-res.ok{background:var(--ok-bg);color:var(--ok-t)}.ec-res.bad{background:var(--bad-bg);color:var(--bad-t)}
+.ec-res p{margin:8px 0 14px}
+.ec-res .btn{width:auto;display:inline-block;padding:12px 22px}
+.ecg-note{margin-top:20px;font-size:12.5px;line-height:1.5}
+.ecg-mon-hr[hidden]{display:none}
+@media(max-width:560px){.dsw{left:10px;right:76px;transform:none;max-width:none;justify-content:flex-start}.dsw button{padding:8px 10px;font-size:12px}}
+
 </style>
 </head>
 <body>
 <header class="top" id="top">
   <a class="logo" href="#/" id="brand"><span class="pulse-dot"></span><span id="brandTxt"></span></a>
-  <div class="top-r"><div class="year" id="yearTxt"></div><button id="gear" class="icon" aria-label="Settings">⚙️</button></div>
+  <div class="top-r"><a class="ecg-link" href="#/ecg">♥ ЕКГ</a><div class="year" id="yearTxt"></div><button id="gear" class="icon" aria-label="Settings">⚙️</button></div>
 </header>
 <main id="app"></main>
 <footer class="foot" id="foot"></footer>
@@ -430,6 +566,518 @@ window.I18N = {
 
 </script>
 <script>
+/* ЕКГ-симулятор: синтетичні (змодельовані) 12-відведень. Навчальний інструмент, не реальні записи. */
+(function(){
+'use strict';
+var FS=250, DUR=24, N=FS*DUR;
+var LEADS=['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'];
+var ANG={I:0,II:60,III:120,aVR:-150,aVL:-30,aVF:90};
+var RAD=Math.PI/180;
+function g(x,mu,s){ var d=(x-mu)/s; return Math.exp(-0.5*d*d); }
+function sig(x){ return 1/(1+Math.exp(-x)); }
+function rng(seed){ var a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+/* ---------- базові амплітуди (мВ) ---------- */
+var PREC={ V1:{q:0,r:.2,s:-.9,p:.05,t:.02}, V2:{q:0,r:.45,s:-.8,p:.09,t:.35}, V3:{q:0,r:.8,s:-.6,p:.12,t:.45},
+           V4:{q:.03,r:1.2,s:-.3,p:.14,t:.5}, V5:{q:.06,r:1.2,s:-.12,p:.15,t:.4}, V6:{q:.07,r:.95,s:-.05,p:.15,t:.3} };
+function baseSpec(lead,axis){
+  if(PREC[lead]){ var p=PREC[lead]; return {q:p.q,r:p.r,s:p.s,rp:0,p:p.p,t:p.t,st:0,delta:0,prd:0}; }
+  var a=ANG[lead], net=Math.cos((axis-a)*RAD), r,s,q;
+  if(net>=0){ r=1.1*net+.05; s=-.12*(1-net); q=.08*net; } else { r=.1; s=1.0*net; q=0; }
+  return {q:q,r:r,s:s,rp:0,p:.15*Math.cos((55-a)*RAD),t:.35*Math.cos((45-a)*RAD),st:0,delta:0,prd:0};
+}
+
+/* ---------- опис станів ---------- */
+function L3(uk,ru,en){ return {uk:uk,ru:ru,en:en}; }
+var CONDS=[
+ {id:'nsr',hr:72,adj:1,min:55,max:100,k:'sinus',
+  name:L3('Нормальний синусовий ритм','Нормальный синусовый ритм','Normal sinus rhythm'),
+  crit:L3('Перед кожним QRS є зубець P (позитивний у I, II, aVF), PR 0,12–0,20 с, QRS вузький (<0,12 с), RR однакові, ЧСС 60–100/хв.','Перед каждым QRS есть зубец P (положительный в I, II, aVF), PR 0,12–0,20 с, QRS узкий (<0,12 с), RR одинаковые, ЧСС 60–100/мин.','Every QRS is preceded by a P wave (upright in I, II, aVF), PR 0.12–0.20 s, narrow QRS (<0.12 s), regular RR, rate 60–100/min.')},
+ {id:'stach',hr:135,adj:1,min:101,max:180,k:'sinus',
+  name:L3('Синусова тахікардія','Синусовая тахикардия','Sinus tachycardia'),
+  crit:L3('Ритм синусовий (P перед кожним QRS), ЧСС понад 100/хв, інтервали RR скорочені, але правильні.','Ритм синусовый (P перед каждым QRS), ЧСС более 100/мин, интервалы RR укорочены, но правильные.','Sinus rhythm (P before each QRS), rate over 100/min, short but regular RR intervals.')},
+ {id:'sbrad',hr:45,adj:1,min:30,max:59,k:'sinus',
+  name:L3('Синусова брадикардія','Синусовая брадикардия','Sinus bradycardia'),
+  crit:L3('Ритм синусовий, ЧСС менше 60/хв, інтервали RR подовжені, але правильні.','Ритм синусовый, ЧСС менее 60/мин, интервалы RR удлинены, но правильные.','Sinus rhythm, rate below 60/min, long but regular RR intervals.')},
+ {id:'af',hr:115,k:'af',
+  name:L3('Фібриляція передсердь','Фибрилляция предсердий','Atrial fibrillation'),
+  crit:L3('Немає зубців P, замість них хвилі фібриляції (f) різної форми; інтервали RR абсолютно неправильні («irregularly irregular»); QRS вузький.','Нет зубцов P, вместо них волны фибрилляции (f) разной формы; интервалы RR абсолютно неправильные; QRS узкий.','No P waves, replaced by fibrillatory (f) waves; RR intervals irregularly irregular; narrow QRS.')},
+ {id:'flut',hr:150,k:'flut',
+  name:L3('Тріпотіння передсердь (2:1)','Трепетание предсердий (2:1)','Atrial flutter (2:1)'),
+  crit:L3('Пилкоподібні хвилі F із частотою близько 300/хв (найкраще видно в II, III, aVF), шлуночки проводять кожну другу хвилю — ЧСС близько 150/хв, ритм правильний.','Пилообразные волны F с частотой около 300/мин (лучше видны в II, III, aVF), желудочки проводят каждую вторую волну — ЧСС около 150/мин, ритм правильный.','Sawtooth F waves at about 300/min (best in II, III, aVF); every second wave conducts, ventricular rate about 150/min, regular.')},
+ {id:'av1',hr:68,k:'av1',
+  name:L3('AV-блокада I ступеня','AV-блокада I степени','First-degree AV block'),
+  crit:L3('Кожен P проводиться до шлуночків, але інтервал PR подовжений (>0,20 с) і сталий. Випадіння QRS немає.','Каждый P проводится к желудочкам, но интервал PR удлинён (>0,20 с) и постоянен. Выпадений QRS нет.','Every P is conducted but the PR interval is prolonged (>0.20 s) and constant. No dropped beats.')},
+ {id:'av2',hr:60,k:'wenck',
+  name:L3('AV-блокада II ступеня, Мобітц I (Венкебах)','AV-блокада II степени, Мобитц I (Венкебах)','Second-degree AV block, Mobitz I (Wenckebach)'),
+  crit:L3('PR поступово подовжується від комплексу до комплексу, доки не випаде QRS (P без QRS); потім цикл повторюється. Групи нерівних RR.','PR постепенно удлиняется от комплекса к комплексу, пока не выпадет QRS (P без QRS); затем цикл повторяется. Группы неравных RR.','PR progressively lengthens until a QRS is dropped (P without QRS); the cycle then repeats. Grouped beating.')},
+ {id:'av3',hr:38,k:'av3',
+  name:L3('Повна AV-блокада (III ступеня)','Полная AV-блокада (III степени)','Complete (third-degree) AV block'),
+  crit:L3('P і QRS працюють незалежно (AV-дисоціація): зубці P регулярні (~85/хв), QRS регулярні й рідкі (~38/хв), інтервал PR постійно змінюється; QRS розширений при шлуночковому ритмі.','P и QRS работают независимо (AV-диссоциация): зубцы P регулярны (~85/мин), QRS регулярны и редки (~38/мин), PR постоянно меняется; QRS расширен при желудочковом ритме.','P waves and QRS complexes are independent (AV dissociation): regular P (~85/min), slow regular QRS (~38/min), changing PR; wide QRS with a ventricular escape rhythm.')},
+ {id:'lbbb',hr:75,k:'sinus',
+  name:L3('Блокада лівої ніжки пучка Гіса','Блокада левой ножки пучка Гиса','Left bundle branch block'),
+  crit:L3('QRS ≥0,12 с; у V1–V2 глибокий rS/QS, у I, aVL, V5–V6 широкий зазублений R без q; зміни ST–T дискордантні (протилежні QRS).','QRS ≥0,12 с; в V1–V2 глубокий rS/QS, в I, aVL, V5–V6 широкий зазубренный R без q; изменения ST–T дискордантны (противоположны QRS).','QRS ≥0.12 s; deep rS/QS in V1–V2, broad notched R without q in I, aVL, V5–V6; discordant ST–T changes.')},
+ {id:'rbbb',hr:75,k:'sinus',
+  name:L3('Блокада правої ніжки пучка Гіса','Блокада правой ножки пучка Гиса','Right bundle branch block'),
+  crit:L3('QRS ≥0,12 с; у V1–V2 комплекс rsR′ («заячі вуха»), у I, V5–V6 широкий зубець S; негативний T у V1–V3.','QRS ≥0,12 с; в V1–V2 комплекс rsR′ («заячьи уши»), в I, V5–V6 широкий зубец S; отрицательный T в V1–V3.','QRS ≥0.12 s; rsR′ (“rabbit ears”) in V1–V2, wide S wave in I, V5–V6; negative T in V1–V3.')},
+ {id:'stemia',hr:82,k:'sinus',
+  name:L3('Гострий передній інфаркт міокарда (STEMI)','Острый передний инфаркт миокарда (STEMI)','Acute anterior STEMI'),
+  crit:L3('Підйом сегмента ST (опуклий догори) у V1–V4, I, aVL; реципрокна депресія ST у III, aVF. Це невідкладний стан (оклюзія передньої міжшлуночкової гілки).','Подъём сегмента ST (выпуклый кверху) в V1–V4, I, aVL; реципрокная депрессия ST в III, aVF. Неотложное состояние (окклюзия передней межжелудочковой ветви).','ST elevation (convex up) in V1–V4, I, aVL with reciprocal ST depression in III, aVF. Emergency (LAD occlusion).')},
+ {id:'stemii',hr:60,k:'sinus',
+  name:L3('Гострий нижній інфаркт міокарда (STEMI)','Острый нижний инфаркт миокарда (STEMI)','Acute inferior STEMI'),
+  crit:L3('Підйом ST у II, III, aVF (у III вищий, ніж у II); реципрокна депресія ST у I, aVL. Часто з брадикардією чи AV-блокадою.','Подъём ST в II, III, aVF (в III выше, чем во II); реципрокная депрессия ST в I, aVL. Часто с брадикардией или AV-блокадой.','ST elevation in II, III, aVF (III > II) with reciprocal ST depression in I, aVL. Often with bradycardia or AV block.')},
+ {id:'peric',hr:90,k:'sinus',
+  name:L3('Гострий перикардит','Острый перикардит','Acute pericarditis'),
+  crit:L3('Дифузний вгнутий підйом ST майже в усіх відведеннях (крім aVR і V1), депресія сегмента PR; реципрокності немає.','Диффузный вогнутый подъём ST почти во всех отведениях (кроме aVR и V1), депрессия сегмента PR; реципрокности нет.','Diffuse concave ST elevation in most leads (except aVR and V1) with PR depression; no reciprocal changes.')},
+ {id:'pe',hr:115,k:'sinus',
+  name:L3('Тромбоемболія легеневої артерії (S1Q3T3)','Тромбоэмболия легочной артерии (S1Q3T3)','Pulmonary embolism (S1Q3T3)'),
+  crit:L3('Синусова тахікардія; глибокий S у I, Q і негативний T у III (S1Q3T3), негативні T у V1–V3 (перевантаження правого шлуночка). Малоспецифічна картина — оцінюють разом із клінікою.','Синусовая тахикардия; глубокий S в I, Q и отрицательный T в III (S1Q3T3), отрицательные T в V1–V3 (перегрузка правого желудочка). Малоспецифичная картина — оценивают вместе с клиникой.','Sinus tachycardia; S in I, Q and inverted T in III (S1Q3T3), inverted T in V1–V3 (right ventricular strain). Not specific — interpret with the clinical picture.')},
+ {id:'hyperk',hr:70,k:'sinus',
+  name:L3('Гіперкаліємія','Гиперкалиемия','Hyperkalemia'),
+  crit:L3('Високі гострі «наметоподібні» зубці T зі вузькою основою, зниження амплітуди P, розширення QRS і подовження PR при зростанні рівня калію.','Высокие острые «шатровые» зубцы T с узким основанием, снижение амплитуды P, расширение QRS и удлинение PR при росте уровня калия.','Tall, narrow, peaked T waves, flattened P waves, and widened QRS with prolonged PR as potassium rises.')},
+ {id:'wpw',hr:75,k:'sinus',
+  name:L3('Синдром WPW','Синдром WPW','WPW syndrome'),
+  crit:L3('Короткий PR (<0,12 с), дельта-хвиля (пологе вихідне сходження QRS), розширений QRS, вторинні зміни ST–T.','Короткий PR (<0,12 с), дельта-волна (пологое начальное восхождение QRS), расширенный QRS, вторичные изменения ST–T.','Short PR (<0.12 s), delta wave (slurred QRS upstroke), widened QRS, secondary ST–T changes.')},
+ {id:'pvc',hr:76,k:'pvc',
+  name:L3('Шлуночкова бігемінія (екстрасистоли)','Желудочковая бигеминия (экстрасистолы)','Ventricular bigeminy (PVCs)'),
+  crit:L3('Кожен другий комплекс — передчасний, широкий, деформований, без зубця P, з T протилежної полярності й компенсаторною паузою після нього.','Каждый второй комплекс — преждевременный, широкий, деформированный, без зубца P, с T противоположной полярности и компенсаторной паузой после него.','Every second beat is premature, wide, bizarre, without a P wave, with a discordant T wave and a compensatory pause.')},
+ {id:'vt',hr:190,k:'vt',
+  name:L3('Шлуночкова тахікардія','Желудочковая тахикардия','Ventricular tachycardia'),
+  crit:L3('Широкі комплекси QRS (>0,12 с), правильний швидкий ритм 150–250/хв, зубців P немає (або AV-дисоціація). Загрозлива для життя аритмія.','Широкие комплексы QRS (>0,12 с), правильный быстрый ритм 150–250/мин, зубцов P нет (или AV-диссоциация). Жизнеугрожающая аритмия.','Wide QRS complexes (>0.12 s), regular rapid rhythm 150–250/min, no P waves (or AV dissociation). Life-threatening.')},
+ {id:'vf',hr:0,k:'vf',
+  name:L3('Фібриляція шлуночків','Фибрилляция желудочков','Ventricular fibrillation'),
+  crit:L3('Хаотична, безладна крива без розпізнаваних зубців P, QRS і T. Клінічна смерть: потрібні негайна СЛР і дефібриляція.','Хаотичная беспорядочная кривая без распознаваемых зубцов P, QRS и T. Клиническая смерть: нужны немедленная СЛР и дефибрилляция.','Chaotic irregular tracing with no recognisable P, QRS or T. Cardiac arrest: immediate CPR and defibrillation.')},
+ {id:'asys',hr:0,k:'asys',
+  name:L3('Асистолія','Асистолия','Asystole'),
+  crit:L3('Ізолінія без електричної активності шлуночків (допускається легкий дрейф). Перевіряють підключення електродів і підсилення, у кількох відведеннях. Дефібриляція не показана.','Изолиния без электрической активности желудочков (допускается лёгкий дрейф). Проверяют подключение электродов и усиление, в нескольких отведениях. Дефибрилляция не показана.','Flat line without ventricular electrical activity (slight drift allowed). Check leads and gain in several leads. Not a shockable rhythm.')}
+];
+function condById(id){ for(var i=0;i<CONDS.length;i++) if(CONDS[i].id===id) return CONDS[i]; return CONDS[0]; }
+
+/* ---------- модифікації морфології ---------- */
+function leadSpec(cid,lead,kind){
+  var axis=60;
+  if(cid==='pe') axis=95;
+  var s=baseSpec(lead,axis), pre=!!PREC[lead];
+  function setT(v){ s.t=v; }
+  if(kind==='PVC'||kind==='ESC'||kind==='VT'){
+    var pa=-70, net=pre?null:Math.cos((pa-ANG[lead])*RAD);
+    var amp=kind==='PVC'?1.5:1.1;
+    if(pre){ var tb={V1:-1.3,V2:-1.3,V3:-1.0,V4:-0.5,V5:0.4,V6:0.7}[lead]; s.r=tb>0?tb:.15; s.s=tb>0?-.1:tb; s.q=0; }
+    else { s.r=net>0?amp*net+.1:.1; s.s=net<0?amp*net:-.1; s.q=0; }
+    s.p=0; s.t=-0.45*((s.r+s.s)>=0?1:-1)*Math.min(1,Math.abs(s.r+s.s)+.2);
+    return s;
+  }
+  switch(cid){
+    case 'lbbb':
+      if(lead==='V1'||lead==='V2'){ s.r=.1; s.s=-1.5; s.t=.45; s.st=.3; }
+      else if(lead==='V3'){ s.r=.3; s.s=-1.1; s.t=.4; s.st=.2; }
+      else if(lead==='I'||lead==='aVL'||lead==='V5'||lead==='V6'||lead==='V4'){ s.q=0; s.r=1.3; s.s=0; s.t=-.4; s.st=-.15; }
+      else if(lead==='aVR'){ s.t=.25; }
+      break;
+    case 'rbbb':
+      if(lead==='V1'||lead==='V2'){ s.r=.25; s.s=-.55; s.rp=1.0; s.t=-.3; s.st=-.05; }
+      else if(lead==='V3'){ s.rp=.5; s.t=-.15; }
+      else if(lead==='I'||lead==='V5'||lead==='V6'||lead==='aVL'){ s.s=-.45; }
+      break;
+    case 'stemia':
+      if({V1:1,V2:1,V3:1,V4:1}[lead]){ s.st={V1:.3,V2:.5,V3:.45,V4:.35}[lead]; if(lead==='V2'||lead==='V3'){ s.q=.25; s.r*=.5; } s.t=Math.abs(s.t)+.25; }
+      else if(lead==='I'||lead==='aVL'||lead==='V5'){ s.st=.18; }
+      else if(lead==='III'||lead==='aVF'){ s.st=-.14; s.t=-.12; }
+      break;
+    case 'stemii':
+      if(lead==='II'||lead==='III'||lead==='aVF'){ s.st={II:.3,III:.45,aVF:.38}[lead]; s.q=.2; s.t=Math.abs(s.t)+.2; }
+      else if(lead==='I'||lead==='aVL'){ s.st=-.22; s.t=-.2; }
+      else if(lead==='V1'||lead==='V2'){ s.st=-.1; }
+      break;
+    case 'peric':
+      if(lead!=='aVR'&&lead!=='V1'){ s.st=.2; } else if(lead==='aVR'){ s.st=-.18; }
+      s.prd=lead==='aVR'?.1:-.1;
+      break;
+    case 'pe':
+      if(lead==='I'){ s.s=-.4; }
+      if(lead==='III'){ s.q=.35; s.t=-.3; }
+      if(lead==='aVF'){ s.t=-.05; }
+      if(lead==='V1'||lead==='V2'||lead==='V3'){ s.t=-.3; }
+      break;
+    case 'hyperk':
+      s.t=s.t*2.2+(lead==='aVR'?-.2:.1); s.p*=.3;
+      if(lead==='V2'||lead==='V3'||lead==='V4') s.t=1.1;
+      break;
+    case 'wpw':
+      s.delta=PREC[lead]?(lead==='V1'?-.12:.28):(lead==='aVR'?-.2:.28);
+      s.t*= -.5; if(lead==='aVR') s.t=.15;
+      break;
+  }
+  return s;
+}
+
+/* ---------- ритм (список комплексів і зубців P) ---------- */
+function rhythm(cond,hr,R){
+  var beats=[], ps=[], flut=false, af=false, vt=false, vf=false, asys=false, t, rr=60/Math.max(hr,1), k=cond.k, i;
+  var base=2.5;
+  if(k==='sinus'||k==='av1'){
+    var pr=k==='av1'?.32:(cond.id==='wpw'?.1:(cond.id==='hyperk'?.22:.16)), w=1;
+    if(cond.id==='lbbb') w=2.0; else if(cond.id==='rbbb') w=1.8; else if(cond.id==='wpw') w=1.35; else if(cond.id==='hyperk') w=1.5;
+    for(t=base,i=0;t<DUR-1;i++){ var j=(R()-.5)*0.02*(cond.id==='nsr'?1:0.2); beats.push({t:t+j,kind:'N',w:w,pr:pr,rr:rr}); ps.push(t+j-pr+.02); t+=rr; }
+  } else if(k==='pvc'){
+    for(t=base,i=0;t<DUR-1;i++){ var tt=t+(R()-.5)*.01; beats.push({t:tt,kind:'N',w:1,pr:.16,rr:rr}); ps.push(tt-.16+.02);
+      beats.push({t:tt+rr*.55,kind:'PVC',w:2.3,pr:0,rr:rr}); t+=rr*2; }
+    ps=ps.filter(function(){return true;});
+  } else if(k==='af'){
+    af=true; for(t=base;t<DUR-1;){ var r2=.32+R()*.7; beats.push({t:t,kind:'N',w:1,pr:0,rr:r2}); t+=r2; }
+  } else if(k==='flut'){
+    flut=true; for(t=base;t<DUR-1;){ beats.push({t:t,kind:'N',w:1,pr:0,rr:.4}); t+=.4; }
+  } else if(k==='wenck'){
+    var pa=.8, seq=[.16,.25,.34,.43], tp, ci;
+    for(tp=base,ci=0;tp<DUR-1;tp+=pa,ci++){ var mm=ci%5; ps.push(tp); if(mm<4) beats.push({t:tp+seq[mm]-.02,kind:'N',w:1,pr:seq[mm],rr:.9}); }
+  } else if(k==='av3'){
+    for(t=base+.3;t<DUR-1;t+=60/85) ps.push(t);
+    for(t=base;t<DUR-1;t+=60/38) beats.push({t:t,kind:'ESC',w:1.9,pr:0,rr:1.6});
+  } else if(k==='vt'){ vt=true; } else if(k==='vf'){ vf=true; } else if(k==='asys'){ asys=true; }
+  return {beats:beats,ps:ps,flut:flut,af:af,vt:vt,vf:vf,asys:asys,hr:hr};
+}
+
+/* ---------- генерація сигналу ---------- */
+function generate(condId,hr,seed){
+  var cond=condById(condId), R=rng(seed||7);
+  hr=hr||cond.hr;
+  var rh=rhythm(cond,cond.adj?hr:cond.hr,R), out={}, li, n, b, i, t0;
+  var ph=[R()*6.28,R()*6.28,R()*6.28], ph2=[R()*6.28,R()*6.28];
+  LEADS.forEach(function(lead,lidx){
+    var a=new Float32Array(N), spec={N:null};
+    if(rh.vt){
+      var f=cond.hr/60, pa=-70, fac=PREC[lead]?({V1:-1,V2:-1,V3:-.9,V4:-.5,V5:.1,V6:.4}[lead]):Math.cos((pa-ANG[lead])*RAD);
+      for(n=0;n<N;n++){ var tt=n/FS, phi=6.2832*f*tt; a[n]=1.1*fac*(Math.sin(phi)+.32*Math.sin(2*phi+.9)-.12*Math.sin(3*phi)); }
+    } else if(rh.vf){
+      var sc=[.5,.7,.4,-.6,.3,.5,.4,.6,.7,.8,.6,.5][lidx];
+      for(n=0;n<N;n++){ var tv=n/FS, am=.55+.35*Math.sin(.6*tv+lidx*.3);
+        a[n]=sc*am*(Math.sin(6.2832*(5.2+1.3*Math.sin(.8*tv))*tv+ph[0])+.55*Math.sin(6.2832*(8.4+.9*Math.sin(1.3*tv))*tv+ph[1])+.25*Math.sin(6.2832*3.1*tv+ph[2])); }
+    } else if(rh.asys){
+      for(n=0;n<N;n++){ var ta=n/FS; a[n]=.015*Math.sin(6.2832*.2*ta+lidx)+.004*Math.sin(6.2832*1.7*ta); }
+    } else {
+      rh.beats.forEach(function(bt){
+        var sp=leadSpec(cond.id,lead,bt.kind), w=bt.w, rr=bt.rr||1, tc=.17*Math.sqrt(rr)+.04+(bt.kind==='N'&&w>1.3?.03:0), tw=.045*Math.sqrt(rr)*(cond.id==='hyperk'?.7:1);
+        var i0=Math.max(0,Math.floor((bt.t-.35)*FS)), i1=Math.min(N-1,Math.ceil((bt.t+.6)*FS));
+        for(var m=i0;m<=i1;m++){
+          var dt=m/FS-bt.t, v=0;
+          v+=-sp.q*g(dt,-.026*w,.008*w)+sp.r*g(dt,0,.011*w)+sp.s*g(dt,.026*w,.010*w)+sp.rp*g(dt,.058*w,.013*w);
+          if(sp.delta) v+=sp.delta*g(dt,-.035,.02)*1;
+          if(sp.st) v+=sp.st*(sig((dt-.04*w)/.008)-sig((dt-(tc+.02))/.03));
+          v+=sp.t*g(dt,tc+(w>1.3?.04:0),tw+(w>1.3?.012:0));
+          if(sp.prd) v+=sp.prd*g(dt,-.07,.04);
+          a[m]+=v;
+        }
+      });
+      rh.ps.forEach(function(tp){
+        var sp=leadSpec(cond.id,lead,'N'), pa=sp.p;
+        if(cond.id==='hyperk') pa*=.5;
+        if(lead==='V1') { }
+        var i0=Math.max(0,Math.floor((tp-.12)*FS)), i1=Math.min(N-1,Math.ceil((tp+.12)*FS));
+        for(var m=i0;m<=i1;m++){ a[m]+=pa*g(m/FS-tp,0,.026); }
+      });
+      if(rh.af){
+        var fa=({II:.06,III:.05,aVF:.06,V1:.12,V2:.1,V3:.07}[lead])||.03;
+        for(n=0;n<N;n++){ var ta2=n/FS; a[n]+=fa*(Math.sin(6.2832*5.7*ta2+ph[0])*.6+Math.sin(6.2832*7.3*ta2+ph[1])*.5+Math.sin(6.2832*8.9*ta2+ph[2])*.35)*(.6+.4*Math.sin(.9*ta2+lidx)); }
+      }
+      if(rh.flut){
+        var ff=({II:-.28,III:-.3,aVF:-.3,I:.05,aVL:.1,aVR:.12,V1:.18,V2:.12,V3:.05}[lead]);
+        if(ff===undefined) ff=-.04;
+        for(n=0;n<N;n++){ var u=(n/FS*5)%1; var saw=u<.8?(-u/.8+.4):((u-.8)/.2*(1-.0)-.4); a[n]+=ff*saw*1.2; }
+      }
+    }
+    for(n=0;n<N;n++){ a[n]+=.02*Math.sin(6.2832*.22*n/FS+lidx*.5)+(R()-.5)*.012; }
+    out[lead]=a;
+  });
+  var meanHR=cond.adj?hr:cond.hr;
+  if(rh.af){ meanHR=Math.round(60/(rh.beats.length>1?(rh.beats[rh.beats.length-1].t-rh.beats[0].t)/(rh.beats.length-1):.5)); }
+  else if(rh.beats.length>2&&!rh.vt) meanHR=Math.round(60/((rh.beats[rh.beats.length-1].t-rh.beats[0].t)/(rh.beats.length-1)));
+  if(cond.id==='wenck') meanHR=Math.round(rh.beats.length*60/(DUR-3.5));
+  if(rh.vf||rh.asys) meanHR=0;
+  return {cond:cond,sig:out,hr:meanHR,fs:FS,n:N};
+}
+
+window.ECGCore={LEADS:LEADS,CONDS:CONDS,generate:generate,FS:FS,N:N,cond:condById};
+
+/* ---------- сторінка симулятора ---------- */
+var UI={
+ uk:{title:'Симулятор ЕКГ',lead:'Змодельований 12-канальний запис: оберіть стан, режим перегляду та потренуйтеся розпізнавати зміни.',
+  sheet:'Аркуш',strip:'Стрічка',monitor:'Монітор',cond:'Стан',hr:'ЧСС',lead_:'Відведення',gain:'Підсилення',speed:'Швидкість',
+  newrec:'Новий запис',train:'Тренажер',study:'Режим вивчення',whatIs:'Що показано на ЕКГ?',score:'Результат',next:'Далі',right:'Правильно!',wrong:'Неправильно.',
+  crit:'Критерії',rate:'ЧСС',bpm:'/хв',fixed:'ЧСС задана станом',back:'← На головну',note:'Записи змодельовані програмою для навчання й не є реальними ЕКГ пацієнтів. Критерії — стислий довідник, а не клінічні рекомендації.',
+  hint:'Підказка: спершу оцініть ритм і ЧСС, потім зубець P і PR, ширину QRS, сегмент ST і зубець T.'},
+ ru:{title:'Симулятор ЭКГ',lead:'Смоделированная 12-канальная запись: выберите состояние, режим просмотра и потренируйтесь распознавать изменения.',
+  sheet:'Лист',strip:'Лента',monitor:'Монитор',cond:'Состояние',hr:'ЧСС',lead_:'Отведение',gain:'Усиление',speed:'Скорость',
+  newrec:'Новая запись',train:'Тренажёр',study:'Режим изучения',whatIs:'Что показано на ЭКГ?',score:'Результат',next:'Дальше',right:'Верно!',wrong:'Неверно.',
+  crit:'Критерии',rate:'ЧСС',bpm:'/мин',fixed:'ЧСС задана состоянием',back:'← На главную',note:'Записи смоделированы программой для обучения и не являются реальными ЭКГ пациентов. Критерии — краткий справочник, а не клинические рекомендации.',
+  hint:'Подсказка: сначала оцените ритм и ЧСС, затем зубец P и PR, ширину QRS, сегмент ST и зубец T.'},
+ en:{title:'ECG simulator',lead:'A simulated 12-lead recording: choose a condition, a viewing mode and practise recognising the changes.',
+  sheet:'Sheet',strip:'Strip',monitor:'Monitor',cond:'Condition',hr:'Rate',lead_:'Lead',gain:'Gain',speed:'Speed',
+  newrec:'New recording',train:'Trainer',study:'Study mode',whatIs:'What does this ECG show?',score:'Score',next:'Next',right:'Correct!',wrong:'Incorrect.',
+  crit:'Criteria',rate:'Rate',bpm:'/min',fixed:'Rate set by the condition',back:'← Home',note:'Recordings are computer-generated for teaching and are not real patient ECGs. Criteria are a brief reference, not clinical guidance.',
+  hint:'Tip: assess rhythm and rate first, then P wave and PR, QRS width, ST segment and T wave.'}
+};
+
+var S=null;
+function el(h){ var d=document.createElement('div'); d.innerHTML=h; return d.firstChild; }
+
+window.ECGPage=function(A){
+  A.reset(false);
+  var lang=A.lang(), U=UI[lang]||UI.uk, esc=A.esc;
+  if(!S) S={cond:'nsr',hr:72,mode:'sheet',lead:'II',gain:10,speed:25,seed:11,quiz:false,score:0,total:0,answered:false,opts:null};
+  var app=document.getElementById('app');
+  app.className=app.className.replace(/\s*ecgp/g,'')+' ecgp';
+  app.classList.add('narrow'); app.style.maxWidth='1100px';
+  var h='<div class="crumbs"><a href="#/">'+esc(U.back)+'</a></div><h1 class="page-title">♥ '+esc(U.title)+'</h1><p class="muted ecg-lead">'+esc(U.lead)+'</p>'+
+   '<div class="ecg-tabs" id="etabs">'+['sheet','strip','monitor'].map(function(m){ return '<button data-m="'+m+'" class="'+(S.mode===m?'on':'')+'">'+esc(U[m])+'</button>'; }).join('')+
+   '<span class="sp"></span><button id="etrain" class="'+(S.quiz?'on':'')+'">'+esc(S.quiz?U.study:U.train)+'</button></div>'+
+   '<div class="ecg-ctl" id="ectl"></div>'+
+   '<div class="ecg-wrap" id="ewrap"><canvas id="ecv"></canvas><div class="ecg-mon-hr" id="emhr" hidden></div></div>'+
+   '<div class="ecg-info" id="einfo"></div><p class="muted ecg-note">'+esc(U.note)+'</p>';
+  app.innerHTML=h; window.scrollTo(0,0);
+  var cv=document.getElementById('ecv'), wrap=document.getElementById('ewrap'), data=null, raf=0, dpr=Math.min(2,window.devicePixelRatio||1);
+
+  function regen(){ data=generate(S.cond,S.hr,S.seed); }
+  function controls(){
+    var c=condById(S.cond), box=document.getElementById('ectl'), o='';
+    if(!S.quiz){
+      o+='<label class="f"><span>'+esc(U.cond)+'</span><select id="ec_c">'+CONDS.map(function(x){ return '<option value="'+x.id+'"'+(x.id===S.cond?' selected':'')+'>'+esc(x.name[lang]||x.name.uk)+'</option>'; }).join('')+'</select></label>';
+    }
+    if(!S.quiz && c.adj) o+='<label class="f"><span>'+esc(U.hr)+': <b id="ec_hv">'+S.hr+'</b></span><input id="ec_h" type="range" min="'+c.min+'" max="'+c.max+'" value="'+Math.min(c.max,Math.max(c.min,S.hr))+'"></label>';
+    if(S.mode!=='sheet') o+='<label class="f"><span>'+esc(U.lead_)+'</span><select id="ec_l">'+LEADS.map(function(l){ return '<option'+(l===S.lead?' selected':'')+'>'+l+'</option>'; }).join('')+'</select></label>';
+    o+='<label class="f"><span>'+esc(U.gain)+'</span><select id="ec_g">'+[5,10,20].map(function(v){ return '<option value="'+v+'"'+(v===S.gain?' selected':'')+'>'+v+' мм/мВ</option>'; }).join('')+'</select></label>';
+    o+='<label class="f"><span>'+esc(U.speed)+'</span><select id="ec_s">'+[25,50].map(function(v){ return '<option value="'+v+'"'+(v===S.speed?' selected':'')+'>'+v+' мм/с</option>'; }).join('')+'</select></label>';
+    o+='<button class="btn sec ec-new" id="ec_n">↻ '+esc(U.newrec)+'</button>';
+    box.innerHTML=o;
+    var q=function(id){ return document.getElementById(id); };
+    if(q('ec_c')) q('ec_c').onchange=function(){ S.cond=this.value; var cc=condById(S.cond); S.hr=cc.hr; S.seed=Math.floor(Math.random()*9999); refresh(); };
+    if(q('ec_h')) q('ec_h').oninput=function(){ S.hr=+this.value; q('ec_hv').textContent=S.hr; regen(); draw(); info(); };
+    if(q('ec_l')) q('ec_l').onchange=function(){ S.lead=this.value; draw(); };
+    q('ec_g').onchange=function(){ S.gain=+this.value; draw(); };
+    q('ec_s').onchange=function(){ S.speed=+this.value; draw(); };
+    q('ec_n').onclick=function(){ if(S.quiz) newQuiz(); else { S.seed=Math.floor(Math.random()*9999); regen(); draw(); } };
+  }
+  function info(){
+    var c=condById(S.cond), box=document.getElementById('einfo'), o='';
+    if(S.quiz){
+      o+='<h3 class="ec-q">'+esc(U.whatIs)+'</h3><div class="ec-opts" id="eopts">'+S.opts.map(function(id){ var n=condById(id).name; var cls=''; if(S.answered){ if(id===S.cond) cls=' ok'; else if(id===S.picked) cls=' bad'; }
+        return '<button class="ec-opt'+cls+'" data-id="'+id+'"'+(S.answered?' disabled':'')+'>'+esc(n[lang]||n.uk)+'</button>'; }).join('')+'</div>';
+      o+='<div class="ec-score">'+esc(U.score)+': <b>'+S.score+'</b> / '+S.total+'</div>';
+      if(S.answered){ o+='<div class="ec-res '+(S.picked===S.cond?'ok':'bad')+'"><b>'+esc(S.picked===S.cond?U.right:U.wrong)+'</b> '+esc(c.name[lang]||c.name.uk)+'<p>'+esc(c.crit[lang]||c.crit.uk)+'</p><button class="btn" id="ec_next">'+esc(U.next)+' →</button></div>'; }
+      else o+='<p class="muted ec-hint">'+esc(U.hint)+'</p>';
+    } else {
+      o+='<div class="ec-card"><div class="ec-name">'+esc(c.name[lang]||c.name.uk)+'</div><div class="ec-rate">'+esc(U.rate)+': <b>'+(data.hr||'—')+'</b> '+esc(U.bpm)+'</div><p>'+esc(c.crit[lang]||c.crit.uk)+'</p></div><p class="muted ec-hint">'+esc(U.hint)+'</p>';
+    }
+    box.innerHTML=o;
+    [].forEach.call(box.querySelectorAll('.ec-opt'),function(b){ b.onclick=function(){ S.picked=b.dataset.id; S.answered=true; S.total++; if(S.picked===S.cond) S.score++; info(); }; });
+    var nx=document.getElementById('ec_next'); if(nx) nx.onclick=newQuiz;
+    var mh=document.getElementById('emhr'); if(mh){ mh.innerHTML='<small>HR</small><b>'+(data.hr||'--')+'</b><small>'+esc(U.bpm.replace('/',''))+'</small>'; }
+  }
+  function newQuiz(){
+    var pool=CONDS.map(function(x){return x.id;}), cur=S.cond, id;
+    do{ id=pool[Math.floor(Math.random()*pool.length)]; }while(id===cur&&pool.length>1);
+    var c=condById(id); S.cond=id; S.hr=c.adj?Math.round(c.min+Math.random()*(c.max-c.min)):c.hr; S.seed=Math.floor(Math.random()*9999);
+    var wrong=pool.filter(function(x){return x!==id;}).sort(function(){return Math.random()-.5;}).slice(0,4);
+    S.opts=wrong.concat([id]).sort(function(){return Math.random()-.5;}); S.answered=false; S.picked=null;
+    refresh();
+  }
+  function refresh(){ regen(); controls(); info(); draw(); }
+
+  /* ----- малювання ----- */
+  function fit(w,hcss){ cv.style.width=w+'px'; cv.style.height=hcss+'px'; cv.width=Math.round(w*dpr); cv.height=Math.round(hcss*dpr); var x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return x; }
+  function grid(x,W,H,mm,dark){
+    if(dark){ x.fillStyle='#04100a'; x.fillRect(0,0,W,H); x.strokeStyle='rgba(60,255,122,.07)'; x.lineWidth=1; }
+    else { x.fillStyle='#fff7f5'; x.fillRect(0,0,W,H); }
+    for(var i=0,gx=0;gx<=W;i++,gx=i*mm){ x.beginPath(); x.moveTo(gx+.5,0); x.lineTo(gx+.5,H); x.strokeStyle=dark?(i%5?'rgba(60,255,122,.10)':'rgba(60,255,122,.22)'):(i%5?'rgba(235,150,150,.35)':'rgba(215,95,95,.6)'); x.lineWidth=i%5?.6:1; x.stroke(); }
+    for(i=0;i*mm<=H;i++){ var gy=i*mm; x.beginPath(); x.moveTo(0,gy+.5); x.lineTo(W,gy+.5); x.strokeStyle=dark?(i%5?'rgba(60,255,122,.10)':'rgba(60,255,122,.22)'):(i%5?'rgba(235,150,150,.35)':'rgba(215,95,95,.6)'); x.lineWidth=i%5?.6:1; x.stroke(); }
+  }
+  function trace(x,arr,t0,secs,x0,y0,mm,gain,speed,color,lw){
+    var pxs=mm*speed, n=Math.floor(secs*FS), s0=Math.floor(t0*FS);
+    x.beginPath(); x.strokeStyle=color; x.lineWidth=lw||1.4; x.lineJoin='round';
+    for(var i=0;i<n;i++){ var xx=x0+i/FS*pxs, yy=y0-arr[(s0+i)%N]*gain*mm; if(i===0) x.moveTo(xx,yy); else x.lineTo(xx,yy); }
+    x.stroke();
+  }
+  function cal(x,x0,y0,mm,gain,color){ x.beginPath(); x.strokeStyle=color; x.lineWidth=1.3; x.moveTo(x0,y0); x.lineTo(x0+mm,y0); x.lineTo(x0+mm,y0-gain*mm); x.lineTo(x0+3*mm,y0-gain*mm); x.lineTo(x0+3*mm,y0); x.lineTo(x0+4*mm,y0); x.stroke(); }
+  function draw(){
+    if(raf){ cancelAnimationFrame(raf); raf=0; }
+    if(!document.body.contains(cv)) return;
+    var W=Math.max(320,wrap.clientWidth), mhr=document.getElementById('emhr');
+    mhr.hidden=S.mode!=='monitor';
+    wrap.className='ecg-wrap '+S.mode;
+    if(S.mode==='monitor'){ monitor(W); return; }
+    var mmW=S.mode==='sheet'?270:210, mm=Math.max(3.4,W/mmW)*(W<700?1:1); if(S.mode==='sheet'&&W<900){ mm=900/270; wrap.style.overflowX='auto'; } else wrap.style.overflowX='';
+    var Wc=S.mode==='sheet'?Math.max(W,mm*270):W, x;
+    if(S.mode==='sheet'){
+      var rows=[['I','aVR','V1','V4'],['II','aVL','V2','V5'],['III','aVF','V3','V6']], H=Math.round(mm*135);
+      x=fit(Wc,H); grid(x,Wc,H,mm,false);
+      var col=2.5*S.speed*mm/ (S.speed/25) ; // ширина колонки: 2,5 с при 25 мм/с (у режимі 50 мм/с показуємо 1,25 с)
+      var secs=2.5*25/S.speed, pxc=secs*S.speed*mm;
+      rows.forEach(function(row,ri){ var y0=mm*(18+ri*30);
+        row.forEach(function(ld,ci){ var x0=mm*8+ci*pxc; trace(x,data.sig[ld],1.2+ci*secs,secs,x0,y0,mm,S.gain,S.speed,'#1b1b1b',1.4);
+          x.fillStyle='#1b1b1b'; x.font='700 '+Math.round(mm*3.2)+'px Manrope,sans-serif'; x.fillText(ld,x0+mm*1.2,y0-mm*9);
+          if(ci>0){ x.beginPath(); x.moveTo(x0,y0-mm*3); x.lineTo(x0,y0+mm*3); x.strokeStyle='#1b1b1b'; x.lineWidth=1; x.stroke(); } });
+        cal(x,mm*2,y0,mm,S.gain,'#1b1b1b'); });
+      var yr=mm*(18+3*30)-mm*2; cal(x,mm*2,yr,mm,S.gain,'#1b1b1b'); trace(x,data.sig.II,1.2,Math.min(10,(Wc-mm*10)/(S.speed*mm)),mm*8,yr,mm,S.gain,S.speed,'#1b1b1b',1.4);
+      x.fillStyle='#1b1b1b'; x.font='700 '+Math.round(mm*3.2)+'px Manrope,sans-serif'; x.fillText('II',mm*9.2,yr-mm*9);
+    } else {
+      var Hs=Math.round(mm*70); x=fit(W,Hs); grid(x,W,Hs,mm,false); var y0=Hs/2+mm*2;
+      cal(x,mm*2,y0,mm,S.gain,'#1b1b1b'); trace(x,data.sig[S.lead],1.2,(W-mm*8)/(S.speed*mm),mm*8,y0,mm,S.gain,S.speed,'#1b1b1b',1.6);
+      x.fillStyle='#1b1b1b'; x.font='700 '+Math.round(mm*3.4)+'px Manrope,sans-serif'; x.fillText(S.lead,mm*9.2,mm*7);
+    }
+  }
+  function monitor(W){
+    var H=Math.round(Math.min(360,Math.max(240,W*.38))), mm=W/180, x=fit(W,H), y0=H/2, t0=performance.now(), x0=0, last=0;
+    var gc=document.createElement('canvas'); gc.width=Math.round(W*dpr); gc.height=Math.round(H*dpr); var gx=gc.getContext('2d'); gx.setTransform(dpr,0,0,dpr,0,0);
+    grid(gx,W,H,mm*5,true);
+    gx.fillStyle='rgba(60,255,122,.9)'; gx.font='700 14px Manrope,sans-serif'; gx.fillText(S.lead,12,22);
+    x.drawImage(gc,0,0,W,H);
+    var pxs=mm*S.speed, gap=26, lastX=0, lastY=y0;
+    function frame(now){
+      if(!document.body.contains(cv)) return;
+      var t=(now-t0)/1000, xx=(t*pxs)%W, arr=data.sig[S.lead];
+      if(xx<lastX){ lastX=0; }
+      /* стерти ділянку перед пером */
+      x.drawImage(gc,xx*dpr,0,Math.min(gap,W-xx)*dpr,H*dpr,xx,0,Math.min(gap,W-xx),H);
+      var ts=1.2+t, v=arr[Math.floor(ts*FS)%N], yy=y0-v*S.gain*mm*1.0;
+      x.beginPath(); x.strokeStyle='#3dff7a'; x.shadowColor='#3dff7a'; x.shadowBlur=8; x.lineWidth=2; x.lineJoin='round';
+      if(lastX===0) x.moveTo(xx,yy); else x.moveTo(lastX,lastY);
+      x.lineTo(xx,yy); x.stroke(); x.shadowBlur=0;
+      lastX=xx; lastY=yy; raf=requestAnimationFrame(frame);
+    }
+    raf=requestAnimationFrame(frame);
+  }
+
+  /* ----- події ----- */
+  [].forEach.call(document.querySelectorAll('#etabs [data-m]'),function(b){ b.onclick=function(){ S.mode=b.dataset.m; [].forEach.call(document.querySelectorAll('#etabs [data-m]'),function(x){ x.classList.toggle('on',x===b); }); controls(); draw(); }; });
+  document.getElementById('etrain').onclick=function(){ S.quiz=!S.quiz; S.score=0; S.total=0; if(S.quiz){ S.mode=S.mode==='monitor'?'monitor':S.mode; newQuiz(); } else { S.cond='nsr'; S.hr=72; S.seed=11; } ECGPageRerender(); };
+  function ECGPageRerender(){ window.ECGPage(A); }
+  var rt; window.addEventListener('resize',function onr(){ if(!document.body.contains(cv)){ window.removeEventListener('resize',onr); return; } clearTimeout(rt); rt=setTimeout(draw,150); });
+  if(S.quiz&&!S.opts) newQuiz(); else refresh();
+};
+})();
+
+</script>
+<script>
+/* Дизайн головної: варіанти оформлення, hero з живою ЕКГ, статистика, блок можливостей */
+(function(){
+'use strict';
+function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
+var DESIGNS=['monitor','clinic','atlas','classic'];
+var cur=ls('prep_design'); if(DESIGNS.indexOf(cur)<0) cur='monitor';
+function apply(){ document.documentElement.dataset.design=cur; }
+apply();
+
+var X={
+ uk:{k:'Лікувальна справа · 6 курсів',h1:['Шість років.','Один пульс.','Твій маршрут.'],
+  lead:'Конспекти, тести з поясненнями, 3D-атлас, словники й симулятор ЕКГ — усе для підготовки до пар в одному місці.',
+  c1:'Обрати курс',c2:'♥ Симулятор ЕКГ',
+  st:[['topics','тем із конспектами'],['tests','тестових запитань'],['terms','термінів у словнику'],['ecg','станів у симуляторі ЕКГ']],
+  fh:'Що всередині',
+  f:[['📚','Конспекти','Стислі й структуровані матеріали до кожного заняття.','#courses'],
+     ['✅','Тести з поясненнями','Після кожної відповіді — чому вона правильна, а інші ні.','#/biology'],
+     ['🦴','3D-атлас','Структури анатомії з підписами латиною та вашою мовою.','#/anatomy'],
+     ['🔤','Словник термінів','Латина · українська · російська · англійська наприкінці кожної теми.','#/anatomy'],
+     ['💬','Помічник','Знайде тему, відкриє її й відповість на запитання за матеріалами.','#assistant'],
+     ['♥','Симулятор ЕКГ','20 станів, 12 відведень, режими «аркуш», «стрічка», «монітор» і тренажер.','#/ecg']],
+  sw:'Дизайн',names:{monitor:'Монітор',clinic:'Клініка',atlas:'Атлас',classic:'Класика'},open:'Відкрити →',live:'Живий запис'},
+ ru:{k:'Лечебное дело · 6 курсов',h1:['Шесть лет.','Один пульс.','Твой маршрут.'],
+  lead:'Конспекты, тесты с объяснениями, 3D-атлас, словари и симулятор ЭКГ — всё для подготовки к парам в одном месте.',
+  c1:'Выбрать курс',c2:'♥ Симулятор ЭКГ',
+  st:[['topics','тем с конспектами'],['tests','тестовых вопросов'],['terms','терминов в словаре'],['ecg','состояний в симуляторе ЭКГ']],
+  fh:'Что внутри',
+  f:[['📚','Конспекты','Краткие и структурированные материалы к каждому занятию.','#courses'],
+     ['✅','Тесты с объяснениями','После каждого ответа — почему он верный, а другие нет.','#/biology'],
+     ['🦴','3D-атлас','Структуры анатомии с подписями на латыни и вашем языке.','#/anatomy'],
+     ['🔤','Словарь терминов','Латынь · украинский · русский · английский в конце каждой темы.','#/anatomy'],
+     ['💬','Помощник','Найдёт тему, откроет её и ответит на вопросы по материалам.','#assistant'],
+     ['♥','Симулятор ЭКГ','20 состояний, 12 отведений, режимы «лист», «лента», «монитор» и тренажёр.','#/ecg']],
+  sw:'Дизайн',names:{monitor:'Монитор',clinic:'Клиника',atlas:'Атлас',classic:'Классика'},open:'Открыть →',live:'Живая запись'},
+ en:{k:'General medicine · 6 years',h1:['Six years.','One pulse.','Your route.'],
+  lead:'Notes, tests with explanations, a 3D atlas, dictionaries and an ECG simulator — everything for class prep in one place.',
+  c1:'Choose a course',c2:'♥ ECG simulator',
+  st:[['topics','topics with notes'],['tests','test questions'],['terms','dictionary terms'],['ecg','conditions in the ECG simulator']],
+  fh:'What is inside',
+  f:[['📚','Notes','Concise structured material for every class.','#courses'],
+     ['✅','Tests with explanations','After each answer: why it is right and why the others are not.','#/biology'],
+     ['🦴','3D atlas','Anatomy structures labelled in Latin and your language.','#/anatomy'],
+     ['🔤','Term dictionary','Latin · Ukrainian · Russian · English at the end of every topic.','#/anatomy'],
+     ['💬','Assistant','Finds a topic, opens it and answers questions from the material.','#assistant'],
+     ['♥','ECG simulator','20 conditions, 12 leads, sheet, strip and monitor views and a trainer.','#/ecg']],
+  sw:'Design',names:{monitor:'Monitor',clinic:'Clinic',atlas:'Atlas',classic:'Classic'},open:'Open →',live:'Live trace'}
+};
+
+function stats(){
+  var S=window.SUBJECTS||[], t=0, q=0, terms=0, i;
+  S.forEach(function(s){ s.topics.forEach(function(x){ if(x.body){ t++; } if(x.test) q+=x.test.length; }); });
+  var D=window.DICT||{}; for(var k in D) terms+=D[k].length;
+  return {topics:t,tests:q,terms:terms,ecg:(window.ECGCore?window.ECGCore.CONDS.length:20)};
+}
+function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+
+function marquee(){
+  var D=window.DICT||{}, terms=[], k;
+  for(k in D){ D[k].slice(0,6).forEach(function(r){ if(r[0]&&r[0].length<26&&/^[A-Za-z]/.test(r[0])) terms.push(r[0]); }); }
+  var a=1; terms.sort(function(x,y){ a=(a*9301+49297)%233280; return (a%3)-1; });
+  terms=terms.slice(0,34); if(!terms.length) return '';
+  var row=terms.map(function(t){ return '<span>'+t.replace(/[&<>]/g,'')+'</span>'; }).join('');
+  return '<div class="marq" aria-hidden="true"><div class="marq-in">'+row+row+'</div></div>';
+}
+
+var raf=0;
+function startHero(){
+  var cv=document.getElementById('heroEcg'); if(!cv||!window.ECGCore) return;
+  if(raf) cancelAnimationFrame(raf);
+  var C=window.ECGCore, d=C.generate('nsr',72,3), arr=d.sig.II, N=C.N, FS=C.FS, dpr=Math.min(2,window.devicePixelRatio||1);
+  var W=cv.clientWidth, H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr;
+  var x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0);
+  var st=getComputedStyle(document.documentElement), col=(st.getPropertyValue('--trace')||'#ff3b5c').trim();
+  var t0=performance.now(), pxs=Math.max(90,W/6.5), gap=40, lastX=0, lastY=H/2, gain=H*.34;
+  var hr=document.getElementById('hrn'), blink=0;
+  function frame(now){
+    if(!document.body.contains(cv)) return;
+    var t=(now-t0)/1000, xx=(t*pxs)%W, ts=1.5+t, v=arr[Math.floor(ts*FS)%N], yy=H*.58-v*gain;
+    if(xx<lastX) lastX=0;
+    x.clearRect(xx,0,gap,H);
+    x.beginPath(); x.strokeStyle=col; x.shadowColor=col; x.shadowBlur=10; x.lineWidth=2.4; x.lineJoin='round'; x.lineCap='round';
+    if(lastX===0) x.moveTo(xx,yy); else x.moveTo(lastX,lastY); x.lineTo(xx,yy); x.stroke(); x.shadowBlur=0;
+    lastX=xx; lastY=yy; raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+}
+
+window.DESIGN={
+  current:function(){ return cur; },
+  set:function(d){ cur=d; ls('prep_design',d); apply(); },
+  list:DESIGNS,
+  hero:function(lang,esc){
+    var T=X[lang]||X.uk, s=stats(), o='';
+    o+='<section class="hero2"><div class="hero2-copy"><div class="kicker">'+esc(T.k)+'</div>'+
+     '<h1 class="hero-h">'+esc(T.h1[0])+'<br>'+esc(T.h1[1])+'<br><span class="accent">'+esc(T.h1[2])+'</span></h1>'+
+     '<p class="lead">'+esc(T.lead)+'</p>'+
+     '<div class="cta"><a class="cta-b" href="#courses" data-go="courses">'+esc(T.c1)+'</a><a class="cta-b alt" href="#/ecg">'+esc(T.c2)+'</a></div></div>'+
+     '<div class="hero2-vis"><div class="mon"><div class="mon-top"><span class="mon-dot"></span><span>'+esc(T.live)+' · II</span><span class="mon-hr"><b id="hrn">72</b> bpm</span></div>'+
+     '<canvas id="heroEcg"></canvas></div><span class="blob b1"></span><span class="blob b2"></span></div></section>'+marquee();
+    o+='<section class="stats">'+T.st.map(function(r){ return '<div class="stat"><b>'+fmt(s[r[0]])+'</b><span>'+esc(r[1])+'</span></div>'; }).join('')+'</section>';
+    o+='<section class="feat"><div class="section-title">'+esc(T.fh)+'</div><div class="feat-grid">'+T.f.map(function(f,i){
+      return '<a class="fcard'+(i===5?' ecgc':'')+'" href="'+f[3]+'"'+(f[3]==='#assistant'?' data-asst="1"':'')+(f[3]==='#courses'?' data-go="courses"':'')+'><span class="fi">'+f[0]+'</span><b>'+esc(f[1])+'</b><span class="fd">'+esc(f[2])+'</span><span class="fo">'+esc(T.open)+'</span></a>'; }).join('')+'</div></section>';
+    return o;
+  },
+  after:function(lang){
+    var T=X[lang]||X.uk;
+    startHero();
+    [].forEach.call(document.querySelectorAll('[data-go]'),function(a){ a.onclick=function(e){ e.preventDefault(); var t=document.getElementById(a.dataset.go); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); }; });
+    [].forEach.call(document.querySelectorAll('[data-asst]'),function(a){ a.onclick=function(e){ e.preventDefault(); var b=document.getElementById('asBtn'); if(b) b.click(); }; });
+    var old=document.getElementById('dsw'); if(old) old.remove();
+    var sw=document.createElement('div'); sw.id='dsw'; sw.className='dsw';
+    sw.innerHTML='<span>'+T.sw+'</span>'+DESIGNS.map(function(d){ return '<button data-d="'+d+'" class="'+(d===cur?'on':'')+'">'+T.names[d]+'</button>'; }).join('');
+    document.body.appendChild(sw);
+    [].forEach.call(sw.querySelectorAll('button'),function(b){ b.onclick=function(){ window.DESIGN.set(b.dataset.d); [].forEach.call(sw.querySelectorAll('button'),function(x){ x.classList.toggle('on',x===b); }); window.dispatchEvent(new Event('hashchange')); }; });
+  },
+  leave:function(){ var s=document.getElementById('dsw'); if(s) s.remove(); if(raf){ cancelAnimationFrame(raf); raf=0; } }
+};
+})();
+
+</script>
+<script>
 (function(){
 'use strict';
 var SUBJECTS = window.SUBJECTS || [], I18N = window.I18N;
@@ -481,6 +1129,8 @@ function tname(t){ return (t.num!=null?t.num+'. ':'')+T(t.title); }
 var scrollHandlers=[];
 var curAtlas=null;
 function resetPage(isHome){
+  if(window.DESIGN) window.DESIGN.leave();
+  app.classList.remove('ecgp'); app.style.maxWidth='';
   if(curAtlas){ try{curAtlas.dispose();}catch(e){} curAtlas=null; }
   scrollHandlers=[];
   app.classList.toggle('narrow',!isHome);
@@ -513,9 +1163,11 @@ var activeCourse = 0;
 function ecg(){ return '<svg class="ecg" viewBox="0 0 1000 90" preserveAspectRatio="none" height="70" aria-hidden="true"><path d="M0 50 L180 50 L205 50 L225 20 L250 78 L272 8 L295 62 L315 50 L520 50 L545 50 L565 30 L585 70 L605 50 L1000 50"/></svg>'; }
 function home(){
   resetPage(true);
-  var h='<section class="hero"><div class="kicker">'+esc(tr('kicker'))+'</div>'+
+  var h;
+  if(window.DESIGN && window.DESIGN.current()!=='classic'){ h=window.DESIGN.hero(lang,esc); }
+  else { h='<section class="hero"><div class="kicker">'+esc(tr('kicker'))+'</div>'+
    '<h1 class="hero-h">'+esc(tr('h1a'))+'<br>'+esc(tr('h1b'))+'<br><span class="accent">'+esc(tr('h1c'))+'</span></h1>'+
-   '<p class="lead">'+esc(tr('lead'))+'</p>'+ecg()+'</section>';
+   '<p class="lead">'+esc(tr('lead'))+'</p>'+ecg()+'</section>'; }
   h+='<section class="courses" id="courses"><div class="section-title">'+esc(tr('chooseCourse'))+'<span>'+esc(tr('chooseHint'))+'</span></div>';
   h+='<div class="course-grid" id="cg">';
   COURSES.forEach(function(c,i){
@@ -527,6 +1179,7 @@ function home(){
     if(lt) h+='<a class="card cont" style="margin-top:36px" href="#/'+last.s+'/'+last.t+'"><div class="s">'+esc(tr('lastOpened'))+'</div><div class="t">'+esc(tname(lt))+' →</div></a>'; }
   h+='<input class="search" id="q" style="margin-top:28px" placeholder="🔍 '+esc(tr('searchAll'))+'" autocomplete="off"><div id="res"></div></section>';
   app.innerHTML=h;
+  if(window.DESIGN) window.DESIGN.after(lang);
   function drawSubjects(){
     var box=document.getElementById('subjects');
     [].forEach.call(document.querySelectorAll('.course-card'),function(b){ b.classList.toggle('active',+b.dataset.c===activeCourse); });
@@ -738,12 +1391,14 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefer
 function route(){
   var p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   if(!p.length) return home();
+  if(p[0]==='ecg' && window.ECGPage) return window.ECGPage(window.__app);
   if(p.length===1) return subjectPage(p[0]);
   if(p.length===2) return topicPage(p[0],p[1]);
   if(p[2]==='test') return testPage(p[0],p[1]);
   notFound();
 }
 window.addEventListener('hashchange',route);
+window.__app={lang:function(){return lang;},reset:resetPage,esc:esc};
 applyTheme(); applyStatic(); route();
 })();
 
