@@ -212,6 +212,9 @@ footer.foot{border-top:1px solid var(--line);padding:26px clamp(20px,5vw,64px);d
 #asBtn{position:fixed;right:16px;bottom:16px;z-index:60;width:54px;height:54px;border-radius:50%;border:0;background:#e5383b;color:#fff;font-size:24px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
 #asPanel{position:fixed;right:16px;bottom:82px;z-index:60;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100vh - 110px));background:var(--card,#fff);color:inherit;border:1px solid var(--line,#e6e1d8);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
 #asPanel[hidden]{display:none}
+.as-ai{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 14px;border-bottom:1px solid var(--line,#e6e1d8);font-size:.78rem}.as-ai .st{flex:1;min-width:110px}.as-ai button,.as-ai select{font:inherit;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#e6e1d8);border-radius:10px;padding:4px 9px;cursor:pointer;max-width:120px}
+.as-ai .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9a9a9a;margin-right:6px}.as-ai.on .dot{background:#2da44e}.as-ai.wait .dot{background:#e0a100}
+.as-m code{word-break:break-all;user-select:all}
 .as-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line,#e6e1d8)}.as-h button{border:0;background:none;font-size:22px;cursor:pointer;color:inherit}
 .as-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .as-m{max-width:92%;padding:9px 12px;border-radius:12px;font-size:.9rem;line-height:1.45}.as-m.me{align-self:flex-end;background:#e5383b;color:#fff}.as-m.bot{align-self:flex-start;background:var(--bg2,#f3efe7)}
@@ -1497,6 +1500,103 @@ function answer(q){
   return out;
 }
 
+/* ---------- Локальний ШІ (Ollama на комп'ютері власника) ----------
+   Працює лише в браузері на тому ж комп'ютері, де запущено Ollama, і лише після
+   натискання «Підключити». Для всіх інших лишається звичайний пошук за конспектами. */
+var AI_URL='http://127.0.0.1:11434', AI_PREF=['MamayLM-Gemma-3-4B-IT-v1.0-GGUF'];
+var Y={
+ uk:{off:'Пошук за конспектами',on:'Локальний ШІ',wait:'Підключаюсь…',con:'Підключити ШІ',dis:'Вимкнути',stop:'Зупинити',think:'Думаю… перша відповідь може зайняти хвилину-дві',
+  ok:'Локальний ШІ підключено. Запитуй що завгодно з навчання: спершу шукаю в конспектах, потім відповідаю. ШІ може помилятися, звіряй важливе з підручником.',
+  src:'Конспекти за темою:',lost:'ШІ перестав відповідати, тому показую пошук за конспектами.',cut:'(зупинено)',nomodel:'Ollama працює, але в ній немає жодної моделі для чату.',
+  fail:'Не вдалося під’єднатися до Ollama. Перевір:\n1. Сайт відкрито на тому комп’ютері, де встановлено Ollama, у Chrome (Safari таке з’єднання блокує).\n2. Ollama запущено з дозволом для цього сайту. Закрий її та виконай у Терміналі:',perm:'3. Якщо браузер питає про доступ до локальної мережі, натисни «Дозволити».'},
+ ru:{off:'Поиск по конспектам',on:'Локальный ИИ',wait:'Подключаюсь…',con:'Подключить ИИ',dis:'Отключить',stop:'Остановить',think:'Думаю… первый ответ может занять минуту-две',
+  ok:'Локальный ИИ подключён. Спрашивай что угодно по учёбе: сначала ищу в конспектах, потом отвечаю. ИИ может ошибаться, сверяй важное с учебником.',
+  src:'Конспекты по теме:',lost:'ИИ перестал отвечать, поэтому показываю поиск по конспектам.',cut:'(остановлено)',nomodel:'Ollama работает, но в ней нет ни одной модели для чата.',
+  fail:'Не удалось подключиться к Ollama. Проверь:\n1. Сайт открыт на том компьютере, где установлена Ollama, в Chrome (Safari такое соединение блокирует).\n2. Ollama запущена с разрешением для этого сайта. Закрой её и выполни в Терминале:',perm:'3. Если браузер спрашивает про доступ к локальной сети, нажми «Разрешить».'},
+ en:{off:'Searching the notes',on:'Local AI',wait:'Connecting…',con:'Connect AI',dis:'Turn off',stop:'Stop',think:'Thinking… the first answer can take a minute or two',
+  ok:'Local AI connected. Ask any study question: I look in the notes first, then answer. AI can be wrong, so check important facts in a textbook.',
+  src:'Notes on this topic:',lost:'The AI stopped responding, so here is the notes search instead.',cut:'(stopped)',nomodel:'Ollama is running but has no chat model.',
+  fail:'Could not connect to Ollama. Check that:\n1. The site is open on the computer where Ollama is installed, in Chrome (Safari blocks this connection).\n2. Ollama was started with permission for this site. Quit it and run in Terminal:',perm:'3. If the browser asks about local network access, choose Allow.'}
+};
+function y(k){ return Y[L()][k]; }
+function mem(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
+var ai={state:'off',models:[],model:'',hist:[],ctl:null}, bar=null;
+function shortName(m){ return m.split('/').pop().replace(/:latest$/,'').replace(/-GGUF.*$/i,''); }
+function drawBar(){
+  if(!bar) return;
+  bar.className='as-ai '+ai.state;
+  var h='<span class="st"><span class="dot"></span>'+esc(y(ai.state))+'</span>';
+  if(ai.state==='on') h+='<select aria-label="model">'+ai.models.map(function(m){ return '<option value="'+esc(m)+'"'+(m===ai.model?' selected':'')+'>'+esc(shortName(m))+'</option>'; }).join('')+'</select>';
+  if(ai.state!=='wait') h+='<button type="button">'+esc(ai.ctl?y('stop'):ai.state==='on'?y('dis'):y('con'))+'</button>';
+  bar.innerHTML=h;
+  var s=bar.querySelector('select'), b=bar.querySelector('button');
+  if(s){ s.disabled=!!ai.ctl; s.onchange=function(){ ai.model=s.value; mem('as_ai_model',s.value); }; }
+  if(b) b.onclick=function(){
+    if(ai.ctl){ ai.ctl.abort(); return; }
+    if(ai.state==='on'){ ai.state='off'; ai.hist=[]; mem('as_ai','0'); drawBar(); } else connect(false);
+  };
+}
+function connect(quiet){
+  ai.state='wait'; drawBar();
+  var c=new AbortController(), tm=setTimeout(function(){ c.abort(); },30000);
+  return fetch(AI_URL+'/api/tags',{signal:c.signal}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
+    ai.models=(j.models||[]).filter(function(m){ return !m.capabilities||m.capabilities.indexOf('completion')>-1; }).map(function(m){ return m.name; });
+    if(!ai.models.length){ ai.state='off'; add('bot',esc(y('nomodel'))); return; }
+    var saved=mem('as_ai_model');
+    ai.model=ai.models.indexOf(saved)>-1?saved:(ai.models.filter(function(m){ return AI_PREF.indexOf(m.split('/').pop().split(':')[0])>-1; })[0]||ai.models[0]);
+    ai.state='on'; mem('as_ai','1'); if(!quiet) add('bot',esc(y('ok')));
+  }).catch(function(){
+    ai.state='off';
+    add('bot',esc(y('fail')).replace(/\n/g,'<br>')+'<br><code>OLLAMA_ORIGINS="'+esc(location.origin)+'" ollama serve</code><br>'+esc(y('perm')));
+  }).then(function(){ clearTimeout(tm); drawBar(); });
+}
+/* «відкрий…», «тест з…», «головна» виконує сам сайт, решту питаємо в ШІ */
+function isCommand(q){
+  var n=norm(q);
+  return /^(відкрий|відкрити|відкрийте|покажи|показати|перейди|перейти|открой|открыть|open|show|go to|take me|запусти|start)( |$)/.test(n)
+    || (/(^| )(тест|тести|тесты|test|quiz)( |$)/.test(n) && n.split(' ').length<=5)
+    || /^(головна|главная|home|на головну|на главную|налаштування|настройки|settings|що ти вмієш|что ты умеешь|what can you do|допомога|помощь|help)$/.test(n);
+}
+function md(t){ return esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^#{1,4} +(.+)$/gm,'<b>$1</b>').replace(/^[*-] +/gm,'• ').replace(/\n/g,'<br>'); }
+function notes(q){
+  var ex=expand(q), rk=ex.tk.length?rank(ex.tk).filter(function(r){ return r.sec&&r.bs>=2; }).slice(0,2):[];
+  var t=rk.map(function(r){ return '['+r.e.title+(r.sec.h?' — '+r.sec.h:'')+']\n'+r.sec.t.slice(0,800); });
+  if(ex.terms.length) t.push(ex.terms.map(function(h){ return h.r.slice(0,4).join(' = '); }).join('\n'));
+  return {rk:rk,text:t.join('\n\n')};
+}
+function askAI(q){
+  var lang={uk:'Ukrainian',ru:'Russian',en:'English'}[L()], nt=notes(q), out='', cut=false;
+  var sys='You are a study assistant for medical students on an anatomy and biology website. Always answer in '+lang+'. Be accurate and concise. Give Latin anatomical terms where useful. '
+    +'Rely on the study notes below when they are relevant. If they do not cover the question, answer from general knowledge and say that this is not in the notes. If you are not sure, say so and never invent facts.'
+    +(nt.text?'\n\nSTUDY NOTES:\n'+nt.text:'\n\nNo matching study notes were found.');
+  var box=add('bot','<i>'+esc(y('think'))+'</i>'), ctl=new AbortController(); ai.ctl=ctl; drawBar();
+  function show(){ var stick=log.scrollHeight-log.scrollTop-log.clientHeight<60; box.innerHTML=md(out); if(stick) log.scrollTop=log.scrollHeight; }
+  function line(l){ if(!l.trim()) return; var j=JSON.parse(l); if(j.error) throw new Error(j.error); if(j.message&&j.message.content){ out+=j.message.content; show(); } }
+  return fetch(AI_URL+'/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    model:ai.model,stream:true,keep_alive:'15m',options:{num_ctx:4096,num_predict:600,temperature:0.3},
+    messages:[{role:'system',content:sys}].concat(ai.hist.slice(-4),[{role:'user',content:q}])
+  })}).then(function(r){
+    if(!r.ok) throw new Error(r.status);
+    var rd=r.body.getReader(), dec=new TextDecoder(), buf='';
+    return (function next(){ return rd.read().then(function(c){
+      buf+=c.done?dec.decode():dec.decode(c.value,{stream:true});
+      var ls=buf.split('\n'); buf=c.done?'':ls.pop(); ls.forEach(line);
+      if(!c.done) return next();
+    }); })();
+  }).then(function(){ if(!out.trim()) throw new Error('empty'); }).catch(function(e){
+    if(e.name==='AbortError'){ cut=true; return; }
+    if(out.trim()) return;
+    box.remove(); ai.state='off'; add('bot',esc(y('lost'))); render(answer(q)); return 'lost';
+  }).then(function(st){
+    ai.ctl=null; drawBar();
+    if(st==='lost') return;
+    var h=md(out)+(cut?' <i>'+esc(y('cut'))+'</i>':'');
+    if(nt.rk.length){ h+='<div class="as-k" style="margin-top:8px">'+esc(y('src'))+'</div>'+nt.rk.map(function(r){ return '<a class="as-a" href="'+link(r)+'">'+esc((r.e.num!=null?r.e.num+'. ':'')+r.e.title)+'</a>'; }).join(''); }
+    box.innerHTML=h;
+    if(out.trim()) ai.hist.push({role:'user',content:q},{role:'assistant',content:out.slice(0,600)});
+  });
+}
+
 /* ---------- UI ---------- */
 var btn,panel,log,inp;
 function add(cls,html){ var d=document.createElement('div'); d.className='as-m '+cls; d.innerHTML=html; log.appendChild(d); log.scrollTop=log.scrollHeight; return d; }
@@ -1508,19 +1608,21 @@ function render(a){
   if(a.alt&&a.alt.length){ h+='<div class="as-k" style="margin-top:8px">'+esc(x('more'))+'</div>'+a.alt.map(function(r){ return '<a class="as-a" href="'+link(r)+'">'+esc((r.e.num!=null?r.e.num+'. ':'')+r.e.title)+'</a>'; }).join(''); }
   add('bot',h);
 }
-function ask(q){ q=q.trim(); if(!q) return; add('me',esc(q)); setTimeout(function(){ render(answer(q)); },120); }
+function ask(q){ q=q.trim(); if(!q||ai.ctl) return; add('me',esc(q)); if(ai.state==='on' && !isCommand(q)){ askAI(q); return; } setTimeout(function(){ render(answer(q)); },120); }
 function mount(){
   btn=document.createElement('button'); btn.id='asBtn'; btn.setAttribute('aria-label','Assistant'); btn.innerHTML='💬'; document.body.appendChild(btn);
   panel=document.createElement('div'); panel.id='asPanel'; panel.hidden=true; document.body.appendChild(panel);
-  btn.onclick=function(){ if(panel.hidden){ draw(); panel.hidden=false; inp.focus(); } else panel.hidden=true; };
+  btn.onclick=function(){ if(panel.hidden){ if(ai.ctl||(log&&ai.hist.length)){ panel.hidden=false; inp.focus(); return; } draw(); panel.hidden=false; inp.focus(); } else panel.hidden=true; };
 }
 function draw(){
-  panel.innerHTML='<div class="as-h"><b>'+esc(x('name'))+'</b><button id="asX" aria-label="close">×</button></div><div class="as-log" id="asLog"></div><div class="as-chips">'+x('chips').map(function(c){return '<button>'+esc(c)+'</button>';}).join('')+'</div><form class="as-f" id="asF"><input id="asI" autocomplete="off" placeholder="'+esc(x('ph'))+'"><button>'+esc(x('send'))+'</button></form>';
+  panel.innerHTML='<div class="as-h"><b>'+esc(x('name'))+'</b><button id="asX" aria-label="close">×</button></div><div class="as-ai" id="asAi"></div><div class="as-log" id="asLog"></div><div class="as-chips">'+x('chips').map(function(c){return '<button>'+esc(c)+'</button>';}).join('')+'</div><form class="as-f" id="asF"><input id="asI" autocomplete="off" placeholder="'+esc(x('ph'))+'"><button>'+esc(x('send'))+'</button></form>';
   log=panel.querySelector('#asLog'); inp=panel.querySelector('#asI');
-  add('bot','<div>'+esc(x('hi'))+'</div>');
+  add('bot','<div>'+esc(ai.state==='on'?y('ok'):x('hi'))+'</div>');
+  bar=panel.querySelector('#asAi'); drawBar();
+  if(ai.state==='off' && mem('as_ai')==='1') connect(true);
   panel.querySelector('#asX').onclick=function(){ panel.hidden=true; };
   [].forEach.call(panel.querySelectorAll('.as-chips button'),function(b){ b.onclick=function(){ ask(b.textContent); }; });
-  panel.querySelector('#asF').onsubmit=function(e){ e.preventDefault(); var v=inp.value; inp.value=''; ask(v); };
+  panel.querySelector('#asF').onsubmit=function(e){ e.preventDefault(); if(ai.ctl) return; var v=inp.value; inp.value=''; ask(v); };
   log.addEventListener('click',function(e){ if(e.target.tagName==='A' && window.innerWidth<700) panel.hidden=true; });
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
