@@ -1500,55 +1500,37 @@ function answer(q){
   return out;
 }
 
-/* ---------- Локальний ШІ (Ollama на комп'ютері власника) ----------
-   Працює лише в браузері на тому ж комп'ютері, де запущено Ollama, і лише після
-   натискання «Підключити». Для всіх інших лишається звичайний пошук за конспектами. */
-var AI_URL='http://127.0.0.1:11434', AI_PREF=['MamayLM-Gemma-3-4B-IT-v1.0-GGUF'];
+/* ---------- ШІ на Cloudflare ----------
+   Запит іде до сервера (папка cloudflare), а він питає модель Gemma.
+   Коли денний ліміт вичерпано або ШІ недоступний, працює звичайний пошук за конспектами. */
+var AI_URL='https://meduniver-ai.gostri-mediki.workers.dev';
 var Y={
- uk:{off:'Пошук за конспектами',on:'Локальний ШІ',wait:'Підключаюсь…',con:'Підключити ШІ',dis:'Вимкнути',stop:'Зупинити',think:'Думаю… перша відповідь може зайняти хвилину-дві',
-  ok:'Локальний ШІ підключено. Запитуй що завгодно з навчання: спершу шукаю в конспектах, потім відповідаю. ШІ може помилятися, звіряй важливе з підручником.',
-  src:'Конспекти за темою:',lost:'ШІ перестав відповідати, тому показую пошук за конспектами.',cut:'(зупинено)',nomodel:'Ollama працює, але в ній немає жодної моделі для чату.',
-  fail:'Не вдалося під’єднатися до Ollama. Перевір:\n1. Сайт відкрито на тому комп’ютері, де встановлено Ollama, у Chrome (Safari таке з’єднання блокує).\n2. Ollama запущено з дозволом для цього сайту. Закрий її та виконай у Терміналі:',perm:'3. Якщо браузер питає про доступ до локальної мережі, натисни «Дозволити».'},
- ru:{off:'Поиск по конспектам',on:'Локальный ИИ',wait:'Подключаюсь…',con:'Подключить ИИ',dis:'Отключить',stop:'Остановить',think:'Думаю… первый ответ может занять минуту-две',
-  ok:'Локальный ИИ подключён. Спрашивай что угодно по учёбе: сначала ищу в конспектах, потом отвечаю. ИИ может ошибаться, сверяй важное с учебником.',
-  src:'Конспекты по теме:',lost:'ИИ перестал отвечать, поэтому показываю поиск по конспектам.',cut:'(остановлено)',nomodel:'Ollama работает, но в ней нет ни одной модели для чата.',
-  fail:'Не удалось подключиться к Ollama. Проверь:\n1. Сайт открыт на том компьютере, где установлена Ollama, в Chrome (Safari такое соединение блокирует).\n2. Ollama запущена с разрешением для этого сайта. Закрой её и выполни в Терминале:',perm:'3. Если браузер спрашивает про доступ к локальной сети, нажми «Разрешить».'},
- en:{off:'Searching the notes',on:'Local AI',wait:'Connecting…',con:'Connect AI',dis:'Turn off',stop:'Stop',think:'Thinking… the first answer can take a minute or two',
-  ok:'Local AI connected. Ask any study question: I look in the notes first, then answer. AI can be wrong, so check important facts in a textbook.',
-  src:'Notes on this topic:',lost:'The AI stopped responding, so here is the notes search instead.',cut:'(stopped)',nomodel:'Ollama is running but has no chat model.',
-  fail:'Could not connect to Ollama. Check that:\n1. The site is open on the computer where Ollama is installed, in Chrome (Safari blocks this connection).\n2. Ollama was started with permission for this site. Quit it and run in Terminal:',perm:'3. If the browser asks about local network access, choose Allow.'}
+ uk:{off:'Пошук за конспектами',on:'ШІ на зв’язку',wait:'Перевіряю ШІ…',con:'Спробувати ШІ',stop:'Зупинити',think:'Думаю…',queue:'Ти в черзі, перед тобою запитань: ',
+  ok:'Зараз відповідає ШІ: спершу шукаю в конспектах, потім пояснюю. Він може помилятися, звіряй важливе з підручником. Запитання обробляє сервіс Cloudflare, тож не пиши особистих даних.',
+  src:'Конспекти за темою:',cut:'(зупинено)',part:'(відповідь обірвалася)',na:'ШІ зараз недоступний. Шукаю за конспектами.',busy:'Зараз забагато запитань до ШІ. Спробуй за кілька хвилин, а поки ось що є в конспектах.',limit:'Забагато запитань поспіль. ШІ відповість за кілька хвилин, а поки ось що є в конспектах.',day:'На сьогодні ліміт запитань до ШІ вичерпано. Ось що є в конспектах.',personal:'Твій денний ліміт запитань до ШІ вичерпано, завтра він оновиться. Ось що є в конспектах.',dayoff:'На сьогодні ліміт запитань до ШІ вичерпано, вночі він оновиться. А поки шукаю за конспектами.',lost:'ШІ не зміг відповісти, тому показую пошук за конспектами.'},
+ ru:{off:'Поиск по конспектам',on:'ИИ на связи',wait:'Проверяю ИИ…',con:'Попробовать ИИ',stop:'Остановить',think:'Думаю…',queue:'Ты в очереди, перед тобой вопросов: ',
+  ok:'Сейчас отвечает ИИ: сначала ищу в конспектах, потом объясняю. Он может ошибаться, сверяй важное с учебником. Вопросы обрабатывает сервис Cloudflare, поэтому не пиши личных данных.',
+  src:'Конспекты по теме:',cut:'(остановлено)',part:'(ответ оборвался)',na:'ИИ сейчас недоступен. Ищу по конспектам.',busy:'Сейчас слишком много вопросов к ИИ. Попробуй через несколько минут, а пока вот что есть в конспектах.',limit:'Слишком много вопросов подряд. ИИ ответит через несколько минут, а пока вот что есть в конспектах.',day:'На сегодня лимит вопросов к ИИ исчерпан. Вот что есть в конспектах.',personal:'Твой дневной лимит вопросов к ИИ исчерпан, завтра он обновится. Вот что есть в конспектах.',dayoff:'На сегодня лимит вопросов к ИИ исчерпан, ночью он обновится. А пока ищу по конспектам.',lost:'ИИ не смог ответить, поэтому показываю поиск по конспектам.'},
+ en:{off:'Searching the notes',on:'AI is online',wait:'Checking AI…',con:'Try AI',stop:'Stop',think:'Thinking…',queue:'You are in the queue, questions ahead of you: ',
+  ok:'AI is answering now: I look in the notes first, then explain. It can be wrong, so check important facts in a textbook. Questions are processed by Cloudflare, so do not include personal details.',
+  src:'Notes on this topic:',cut:'(stopped)',part:'(the answer was cut off)',na:'AI is unavailable right now. Searching the notes instead.',busy:'Too many questions for the AI right now. Try again in a few minutes; here is what the notes say.',limit:'Too many questions in a row. The AI will answer again in a few minutes; here is what the notes say.',day:'The daily AI limit has been reached. Here is what the notes say.',personal:'You have reached your daily AI limit; it resets tomorrow. Here is what the notes say.',dayoff:'The daily AI limit has been reached and resets overnight. Until then I search the notes.',lost:'The AI could not answer, so here is the notes search instead.'}
 };
 function y(k){ return Y[L()][k]; }
-function mem(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
-var ai={state:'off',models:[],model:'',hist:[],ctl:null}, bar=null;
-function shortName(m){ return m.split('/').pop().replace(/:latest$/,'').replace(/-GGUF.*$/i,''); }
+var ai={state:'off',hist:[],ctl:null}, bar=null;
 function drawBar(){
   if(!bar) return;
   bar.className='as-ai '+ai.state;
-  var h='<span class="st"><span class="dot"></span>'+esc(y(ai.state))+'</span>';
-  if(ai.state==='on') h+='<select aria-label="model">'+ai.models.map(function(m){ return '<option value="'+esc(m)+'"'+(m===ai.model?' selected':'')+'>'+esc(shortName(m))+'</option>'; }).join('')+'</select>';
-  if(ai.state!=='wait') h+='<button type="button">'+esc(ai.ctl?y('stop'):ai.state==='on'?y('dis'):y('con'))+'</button>';
-  bar.innerHTML=h;
-  var s=bar.querySelector('select'), b=bar.querySelector('button');
-  if(s){ s.disabled=!!ai.ctl; s.onchange=function(){ ai.model=s.value; mem('as_ai_model',s.value); }; }
-  if(b) b.onclick=function(){
-    if(ai.ctl){ ai.ctl.abort(); return; }
-    if(ai.state==='on'){ ai.state='off'; ai.hist=[]; mem('as_ai','0'); drawBar(); } else connect(false);
-  };
+  bar.innerHTML='<span class="st"><span class="dot"></span>'+esc(y(ai.state))+'</span>'+(ai.ctl||ai.state==='off'?'<button type="button">'+esc(y(ai.ctl?'stop':'con'))+'</button>':'');
+  var b=bar.querySelector('button');
+  if(b) b.onclick=function(){ if(ai.ctl) ai.ctl.abort(); else connect(false); };
 }
 function connect(quiet){
+  if(ai.state==='wait') return;
   ai.state='wait'; drawBar();
-  var c=new AbortController(), tm=setTimeout(function(){ c.abort(); },30000);
-  return fetch(AI_URL+'/api/tags',{signal:c.signal}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
-    ai.models=(j.models||[]).filter(function(m){ return !m.capabilities||m.capabilities.indexOf('completion')>-1; }).map(function(m){ return m.name; });
-    if(!ai.models.length){ ai.state='off'; add('bot',esc(y('nomodel'))); return; }
-    var saved=mem('as_ai_model');
-    ai.model=ai.models.indexOf(saved)>-1?saved:(ai.models.filter(function(m){ return AI_PREF.indexOf(m.split('/').pop().split(':')[0])>-1; })[0]||ai.models[0]);
-    ai.state='on'; mem('as_ai','1'); if(!quiet) add('bot',esc(y('ok')));
-  }).catch(function(){
-    ai.state='off';
-    add('bot',esc(y('fail')).replace(/\n/g,'<br>')+'<br><code>OLLAMA_ORIGINS="'+esc(location.origin)+'" ollama serve</code><br>'+esc(y('perm')));
-  }).then(function(){ clearTimeout(tm); drawBar(); });
+  var c=new AbortController(), tm=setTimeout(function(){ c.abort(); },10000);
+  return fetch(AI_URL+'/health',{signal:c.signal,cache:'no-store'}).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error); }); }).then(function(){
+    ai.state='on'; add('bot',esc(y('ok')));
+  }).catch(function(e){ ai.state='off'; if(e.message==='day') add('bot',esc(y('dayoff'))); else if(!quiet) add('bot',esc(y('na'))); }).then(function(){ clearTimeout(tm); drawBar(); });
 }
 /* «відкрий…», «тест з…», «головна» виконує сам сайт, решту питаємо в ШІ */
 function isCommand(q){
@@ -1557,43 +1539,45 @@ function isCommand(q){
     || (/(^| )(тест|тести|тесты|test|quiz)( |$)/.test(n) && n.split(' ').length<=5)
     || /^(головна|главная|home|на головну|на главную|налаштування|настройки|settings|що ти вмієш|что ты умеешь|what can you do|допомога|помощь|help)$/.test(n);
 }
-function md(t){ return esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^#{1,4} +(.+)$/gm,'<b>$1</b>').replace(/^[*-] +/gm,'• ').replace(/\n/g,'<br>'); }
+function md(t){ return esc(t).replace(/^#{1,4} +(.+)$/gm,'<b>$1</b>').replace(/^( *)[*-] +/gm,function(m,sp){ return (sp.length>1?'&nbsp;&nbsp;&nbsp;':'')+'• '; }).replace(/\*\*([^\n]+?)\*\*(?!\*)/g,'<b>$1</b>').replace(/\*([^*\s](?:[^*\n]*[^*\s])?)\*/g,'<i>$1</i>').replace(/\n/g,'<br>'); }
 function notes(q){
   var ex=expand(q), rk=ex.tk.length?rank(ex.tk).filter(function(r){ return r.sec&&r.bs>=2; }).slice(0,2):[];
-  var t=rk.map(function(r){ return '['+r.e.title+(r.sec.h?' — '+r.sec.h:'')+']\n'+r.sec.t.slice(0,800); });
+  var t=rk.map(function(r){ return '['+r.e.title+(r.sec.h?' — '+r.sec.h:'')+']\n'+r.sec.t.slice(0,1200); });
   if(ex.terms.length) t.push(ex.terms.map(function(h){ return h.r.slice(0,4).join(' = '); }).join('\n'));
   return {rk:rk,text:t.join('\n\n')};
 }
 function askAI(q){
-  var lang={uk:'Ukrainian',ru:'Russian',en:'English'}[L()], nt=notes(q), out='', cut=false;
-  var sys='You are a study assistant for medical students on an anatomy and biology website. Always answer in '+lang+'. Be accurate and concise. Give Latin anatomical terms where useful. '
-    +'Rely on the study notes below when they are relevant. If they do not cover the question, answer from general knowledge and say that this is not in the notes. If you are not sure, say so and never invent facts.'
-    +(nt.text?'\n\nSTUDY NOTES:\n'+nt.text:'\n\nNo matching study notes were found.');
-  var box=add('bot','<i>'+esc(y('think'))+'</i>'), ctl=new AbortController(); ai.ctl=ctl; drawBar();
+  var nt=notes(q), out='', cut=false, part=false, done=false, box=add('bot','<i>'+esc(y('think'))+'</i>'), ctl=new AbortController();
+  ai.ctl=ctl; drawBar();
   function show(){ var stick=log.scrollHeight-log.scrollTop-log.clientHeight<60; box.innerHTML=md(out); if(stick) log.scrollTop=log.scrollHeight; }
-  function line(l){ if(!l.trim()) return; var j=JSON.parse(l); if(j.error) throw new Error(j.error); if(j.message&&j.message.content){ out+=j.message.content; show(); } }
-  return fetch(AI_URL+'/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({
-    model:ai.model,stream:true,keep_alive:'15m',options:{num_ctx:4096,num_predict:600,temperature:0.3},
-    messages:[{role:'system',content:sys}].concat(ai.hist.slice(-4),[{role:'user',content:q}])
-  })}).then(function(r){
-    if(!r.ok) throw new Error(r.status);
+  function line(l){
+    if(!l.trim()) return; var j=JSON.parse(l);
+    if(j.error) throw new Error(j.error);
+    if(j.done) done=true;
+    if(j.wait!=null && !out) box.innerHTML='<i>'+esc(j.wait?y('queue')+j.wait:y('think'))+'</i>';
+    if(j.t){ out+=j.t; show(); }
+  }
+  return fetch(AI_URL+'/ask',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q.slice(0,500),lang:L(),notes:nt.text.slice(0,2600),hist:ai.hist.slice(-4)})}).then(function(r){
+    if(!r.ok) return r.json().then(function(j){ throw new Error(j.error); });
     var rd=r.body.getReader(), dec=new TextDecoder(), buf='';
     return (function next(){ return rd.read().then(function(c){
       buf+=c.done?dec.decode():dec.decode(c.value,{stream:true});
       var ls=buf.split('\n'); buf=c.done?'':ls.pop(); ls.forEach(line);
       if(!c.done) return next();
     }); })();
-  }).then(function(){ if(!out.trim()) throw new Error('empty'); }).catch(function(e){
+  }).then(function(){ if(!done) throw new Error('lost'); }).catch(function(e){
     if(e.name==='AbortError'){ cut=true; return; }
-    if(out.trim()) return;
-    box.remove(); ai.state='off'; add('bot',esc(y('lost'))); render(answer(q)); return 'lost';
+    if(out.trim()){ part=true; return; }
+    var k=/^(busy|limit|day|personal)$/.test(e.message)?e.message:'lost';
+    if(k!=='busy'&&k!=='limit') ai.state='off';
+    box.remove(); add('bot',esc(y(k))); render(answer(q)); return 'fallback';
   }).then(function(st){
     ai.ctl=null; drawBar();
-    if(st==='lost') return;
-    var h=md(out)+(cut?' <i>'+esc(y('cut'))+'</i>':'');
+    if(st==='fallback') return;
+    var h=md(out)+(cut||part?' <i>'+esc(y(cut?'cut':'part'))+'</i>':'');
     if(nt.rk.length){ h+='<div class="as-k" style="margin-top:8px">'+esc(y('src'))+'</div>'+nt.rk.map(function(r){ return '<a class="as-a" href="'+link(r)+'">'+esc((r.e.num!=null?r.e.num+'. ':'')+r.e.title)+'</a>'; }).join(''); }
     box.innerHTML=h;
-    if(out.trim()) ai.hist.push({role:'user',content:q},{role:'assistant',content:out.slice(0,600)});
+    if(out.trim()) ai.hist.push({role:'user',content:q.slice(0,500)},{role:'assistant',content:out.slice(0,600)});
   });
 }
 
@@ -1619,7 +1603,7 @@ function draw(){
   log=panel.querySelector('#asLog'); inp=panel.querySelector('#asI');
   add('bot','<div>'+esc(ai.state==='on'?y('ok'):x('hi'))+'</div>');
   bar=panel.querySelector('#asAi'); drawBar();
-  if(ai.state==='off' && mem('as_ai')==='1') connect(true);
+  if(ai.state==='off') connect(true);
   panel.querySelector('#asX').onclick=function(){ panel.hidden=true; };
   [].forEach.call(panel.querySelectorAll('.as-chips button'),function(b){ b.onclick=function(){ ask(b.textContent); }; });
   panel.querySelector('#asF').onsubmit=function(e){ e.preventDefault(); if(ai.ctl) return; var v=inp.value; inp.value=''; ask(v); };
