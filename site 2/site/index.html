@@ -1401,6 +1401,11 @@ function route(){
   notFound();
 }
 window.addEventListener('hashchange',route);
+/* Лічильник відвідувань: без cookies та особистих даних. ?nostat=1 вимикає його в цьому браузері, ?nostat=0 вмикає. */
+window.__hit=function(e,p){ try{ if(location.hostname!=='yarkaa926.github.io'||navigator.webdriver||localStorage.getItem('mu_nostat')==='1') return; fetch('https://meduniver-ai.gostri-mediki.workers.dev/hit',{method:'POST',keepalive:true,credentials:'omit',body:JSON.stringify({e:e,p:p})}).catch(function(){}); }catch(x){} };
+(function(){ var m=/[?&]nostat=([01])/.exec(location.search); if(m) try{ localStorage.setItem('mu_nostat',m[1]); }catch(x){}
+  function pg(){ var p=location.hash.replace(/^#\/?/,'').replace(/\/$/,''); if(/^(ecg|[a-z]+\/[a-z]\d{2}(\/test)?)$/.test(p)) window.__hit('page',p); }
+  window.__hit('visit'); pg(); window.addEventListener('hashchange',pg); })();
 window.__app={lang:function(){return lang;},reset:resetPage,esc:esc};
 applyTheme(); applyStatic(); route();
 })();
@@ -1413,13 +1418,13 @@ applyTheme(); applyStatic(); route();
 var S=window.SUBJECTS||[], D=window.DICT||{};
 function L(){ try{ var l=localStorage.getItem('prep_lang'); return (l==='ru'||l==='en')?l:'uk'; }catch(e){ return 'uk'; } }
 var X={
- uk:{name:'Помічник',ph:'Запитай або скажи, що відкрити…',send:'Надіслати',hi:'Привіт! Я помічник сайту. Можу відкрити тему («відкрий серце»), запустити тест («тест з гортані»), пояснити термін чи відповісти за конспектами. Я шукаю по матеріалах сайту, це не повноцінний ШІ.',
+ uk:{name:'Помічник',ph:'Запитай або скажи, що відкрити…',send:'Надіслати',hi:'Привіт! Я помічник сайту. Можу відкрити тему («відкрий серце»), запустити тест («тест з гортані»), пояснити термін чи відповісти за конспектами. Я шукаю по матеріалах сайту.',
   chips:['Відкрий тему серце','Що таке кровообіг плода','Тест з біології','Що ти вмієш?'],opened:'Відкриваю: ',test:'Запускаю тест: ',none:'Нічого не знайшов у матеріалах. Спробуй інші слова (можна українською, російською чи латиною).',more:'Схожі теми:',open:'Відкрити тему',term:'Термін у словнику',from:'З конспекту',help:'Що я вмію:\n• відкрити тему: «відкрий шлуночки серця»\n• запустити тест: «тест з гортані»\n• перейти: «головна», «біологія», «анатомія»\n• пояснити термін: «що таке atrium dextrum»\n• відповісти на питання за конспектом.\nПишу за матеріалами сайту, вигадувати не вмію: якщо нічого не знайшов, так і скажу.',
   home:'Іду на головну.',settings:'Налаштування відкриваються кнопкою ⚙ угорі.',subj:'Відкриваю предмет: ',whichT:'Це кілька тем, уточни яку:',tab:'Назви'},
- ru:{name:'Помощник',ph:'Спроси или скажи, что открыть…',send:'Отправить',hi:'Привет! Я помощник сайта. Могу открыть тему («открой сердце»), запустить тест («тест по гортани»), объяснить термин или ответить по конспектам. Я ищу по материалам сайта, это не полноценный ИИ.',
+ ru:{name:'Помощник',ph:'Спроси или скажи, что открыть…',send:'Отправить',hi:'Привет! Я помощник сайта. Могу открыть тему («открой сердце»), запустить тест («тест по гортани»), объяснить термин или ответить по конспектам. Я ищу по материалам сайта.',
   chips:['Открой тему сердце','Что такое кровообращение плода','Тест по биологии','Что ты умеешь?'],opened:'Открываю: ',test:'Запускаю тест: ',none:'Ничего не нашёл в материалах. Попробуй другие слова (можно по-украински, по-русски или на латыни).',more:'Похожие темы:',open:'Открыть тему',term:'Термин в словаре',from:'Из конспекта',help:'Что я умею:\n• открыть тему: «открой желудочки сердца»\n• запустить тест: «тест по гортани»\n• перейти: «главная», «биология», «анатомия»\n• объяснить термин: «что такое atrium dextrum»\n• ответить на вопрос по конспекту.\nПишу по материалам сайта и ничего не выдумываю: если не нашёл, так и скажу.',
   home:'Иду на главную.',settings:'Настройки открываются кнопкой ⚙ вверху.',subj:'Открываю предмет: ',whichT:'Несколько подходящих тем, уточни:',tab:'Названия'},
- en:{name:'Assistant',ph:'Ask something or tell me what to open…',send:'Send',hi:'Hi! I am the site assistant. I can open a topic ("open heart"), start a test ("test on larynx"), explain a term or answer from the notes. I search the site materials; I am not a full AI.',
+ en:{name:'Assistant',ph:'Ask something or tell me what to open…',send:'Send',hi:'Hi! I am the site assistant. I can open a topic ("open heart"), start a test ("test on larynx"), explain a term or answer from the notes. I search the site materials.',
   chips:['Open topic heart','What is fetal circulation','Biology test','What can you do?'],opened:'Opening: ',test:'Starting test: ',none:'Nothing found in the materials. Try other words (Ukrainian, Russian or Latin work).',more:'Related topics:',open:'Open topic',term:'Dictionary term',from:'From the notes',help:'What I can do:\n• open a topic: "open heart ventricles"\n• start a test: "test on larynx"\n• navigate: "home", "biology", "anatomy"\n• explain a term: "what is atrium dextrum"\n• answer a question from the notes.\nI only use the site materials; if I find nothing, I say so.',
   home:'Going home.',settings:'Settings are under the ⚙ button at the top.',subj:'Opening subject: ',whichT:'Several matching topics, pick one:',tab:'Names'}
 };
@@ -1592,11 +1597,11 @@ function render(a){
   if(a.alt&&a.alt.length){ h+='<div class="as-k" style="margin-top:8px">'+esc(x('more'))+'</div>'+a.alt.map(function(r){ return '<a class="as-a" href="'+link(r)+'">'+esc((r.e.num!=null?r.e.num+'. ':'')+r.e.title)+'</a>'; }).join(''); }
   add('bot',h);
 }
-function ask(q){ q=q.trim(); if(!q||ai.ctl) return; add('me',esc(q)); if(ai.state==='on' && !isCommand(q)){ askAI(q); return; } setTimeout(function(){ render(answer(q)); },120); }
+function ask(q){ q=q.trim(); if(!q||ai.ctl) return; add('me',esc(q)); if(ai.state==='on' && !isCommand(q)){ askAI(q); return; } window.__hit&&window.__hit(isCommand(q)?'cmd':'local'); setTimeout(function(){ render(answer(q)); },120); }
 function mount(){
   btn=document.createElement('button'); btn.id='asBtn'; btn.setAttribute('aria-label','Assistant'); btn.innerHTML='💬'; document.body.appendChild(btn);
   panel=document.createElement('div'); panel.id='asPanel'; panel.hidden=true; document.body.appendChild(panel);
-  btn.onclick=function(){ if(panel.hidden){ if(ai.ctl||(log&&ai.hist.length)){ panel.hidden=false; inp.focus(); return; } draw(); panel.hidden=false; inp.focus(); } else panel.hidden=true; };
+  btn.onclick=function(){ if(panel.hidden){ window.__hit&&window.__hit('open'); if(ai.ctl||(log&&ai.hist.length)){ panel.hidden=false; inp.focus(); return; } draw(); panel.hidden=false; inp.focus(); } else panel.hidden=true; };
 }
 function draw(){
   panel.innerHTML='<div class="as-h"><b>'+esc(x('name'))+'</b><button id="asX" aria-label="close">×</button></div><div class="as-ai" id="asAi"></div><div class="as-log" id="asLog"></div><div class="as-chips">'+x('chips').map(function(c){return '<button>'+esc(c)+'</button>';}).join('')+'</div><form class="as-f" id="asF"><input id="asI" autocomplete="off" placeholder="'+esc(x('ph'))+'"><button>'+esc(x('send'))+'</button></form>';
